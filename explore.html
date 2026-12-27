@@ -111,13 +111,13 @@ $$('#filters button').forEach(b=>b.addEventListener('click',()=>{$$('#filters bu
 function filterFeed(){const f=$('#filters .active').dataset.filter,q=$('#searchInput').value.trim().toLowerCase();let shown=0;$$('#feed .card').forEach(c=>{const ok=(f==='all'||f==='popular'||c.dataset.category===f)&&(!q||(c.dataset.search+' '+c.innerText).toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)shown++});$('#empty').style.display=shown?'none':'block'}
 $('#searchInput').addEventListener('input',filterFeed);
 
-$('.feature-tile').forEach(b=>b.addEventListener('click',()=>{
+$$('.feature-tile').forEach(b=>b.addEventListener('click',()=>{
  const feature=b.dataset.feature;
  if(feature==='reels'){const first=$('#feed .card');if(first){first.scrollIntoView({behavior:'smooth',block:'start'});toast('ویدیوهای کوتاه؛ نمونه‌های محتوا در فید نمایش داده می‌شوند')}return}
  const messages={challenge:'بخش چالش‌های جوانا؛ مسابقه‌ها و جوایز به‌زودی با اتصال سرور فعال می‌شوند.',clubs:'جوانا کلاب؛ گروه‌های علاقه‌مندی در نسخه بعدی آماده اتصال هستند.',market:'جوانا مارکت؛ ویترین و خریدوفروش پس از راه‌اندازی سرویس فعال می‌شود.',live:'پخش زنده برای اجرا و تماشای زنده در مرحله آماده‌سازی است.',creators:'بخش سازندگان برتر؛ رتبه‌بندی واقعی پس از اتصال آمار کاربران فعال می‌شود.'};
  toast(messages[feature]||'این قابلیت در حال آماده‌سازی است');
 }));
-$('.trend-strip button').forEach(b=>b.addEventListener('click',()=>{
+$$('.trend-strip button').forEach(b=>b.addEventListener('click',()=>{
  $('#searchInput').value=b.dataset.trend;$('#filters button[data-filter="all"]').click();$('#searchInput').scrollIntoView({behavior:'smooth',block:'center'});
 }));
 
