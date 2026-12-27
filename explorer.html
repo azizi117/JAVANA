@@ -8,6 +8,11 @@
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080b13;color:#f5f2e9;font-family:Tahoma,Arial,sans-serif;min-height:100vh}.wrap{max-width:980px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:1px;color:#f4c96b;font-size:19px}.brand small{display:block;color:#9da7b7;font-size:11px;letter-spacing:0;margin-top:5px}.back{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:14px;background:linear-gradient(135deg,#f3d58b,#b98532);color:#17120a;text-decoration:none;font-weight:900;box-shadow:0 7px 22px #d7a94b2c}.hero{position:relative;overflow:hidden;padding:26px 22px;border:1px solid #66502c;border-radius:24px;background:radial-gradient(ellipse at 85% 0,#75532255,transparent 55%),linear-gradient(135deg,#1b1b20,#10141e 65%,#211a11);margin-bottom:20px}.eyebrow{font-size:11px;color:#eac477;letter-spacing:2px}.hero h1{font-size:30px;margin:12px 0 8px}.hero p{color:#b9c0cc;font-size:13px;line-height:2;margin:0;max-width:620px}.hero-mark{position:absolute;left:22px;top:18px;font-size:58px;opacity:.13}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 2px 12px}.section-title h2{font-size:17px;margin:0}.section-title span{font-size:11px;color:#a6aebc}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{position:relative;display:flex;flex-direction:column;min-height:190px;padding:17px;border-radius:19px;border:1px solid #2a303d;background:linear-gradient(145deg,#171e2a,#11151e);text-decoration:none;color:inherit;overflow:hidden;transition:transform .18s,border-color .18s}.tile:active{transform:scale(.985)}.tile:hover{border-color:#c49a50}.tile:focus-visible{outline:3px solid #f1c66c;outline-offset:3px}.tile:after{content:"";position:absolute;width:110px;height:110px;left:-32px;top:-35px;border-radius:50%;background:#d6a64a12}.emoji{font-size:30px;margin-bottom:12px}.tile h3{font-size:16px;margin:0 0 8px}.tile p{font-size:12px;color:#aeb8c7;line-height:1.9;margin:0 0 15px}.go{margin-top:auto;color:#e9c16e;font-size:12px;font-weight:bold}.wide{grid-column:1/-1;min-height:150px}.note{margin:20px 0 4px;padding:15px;border:1px solid #34313a;border-radius:15px;background:#11141c;color:#aeb8c7;font-size:12px;line-height:2}.note b{color:#f0cc7d}.footer{text-align:center;color:#687386;font-size:11px;padding:22px 0 10px}@media(max-width:520px){.wrap{padding:13px}.hero{padding:22px 17px}.hero h1{font-size:25px}.grid{gap:9px}.tile{padding:14px;min-height:194px}.tile h3{font-size:14px}.tile p{font-size:11px}.back{padding:0 14px;min-height:44px}}
 </style>
+<style id="javana-language-style">
+#javana-language{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2147483647;background:#102944;color:#fff;border:1px solid #d5b45f;border-radius:12px;padding:7px 10px;font:12px Tahoma,Arial,sans-serif;box-shadow:0 4px 16px #0006;max-width:calc(100vw - 20px)}
+#javana-language select{max-width:132px;background:#0b1c30;color:#fff;border:1px solid #58708a;border-radius:8px;padding:6px;font:12px Tahoma,Arial,sans-serif}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget .goog-te-combo{margin:0!important}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -27,5 +32,23 @@
 <section class="note" id="events"><b>مسابقات و جوایز جوانا</b><br>این بخش برای نمایش مسابقات، شرایط شرکت و جوایز در نظر گرفته شده است. اطلاعیه‌های رسمی و فعال‌شدن ثبت‌نام پس از راه‌اندازی سامانه رویدادها در همین قسمت نمایش داده می‌شود.</section>
 <footer class="footer">JAVANA • Discover more, every day</footer>
 </main>
+<div id="javana-language" aria-label="انتخاب زبان">🌐 <select id="javana-language-select" aria-label="Language"><option value="">زبان / Language</option><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ru">Русский</option><option value="ur">اردو</option></select><span id="google_translate_element" style="display:none"></span></div>
+<script>
+(function(){
+ var select=document.getElementById('javana-language-select');
+ window.googleTranslateElementInit=function(){
+  if(window.google&&google.translate&&google.translate.TranslateElement){
+   new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en,ar,zh-CN,ru,ur',autoDisplay:false},'google_translate_element');
+   select.addEventListener('change',function(){
+    var combo=document.querySelector('.goog-te-combo');
+    if(!combo)return;
+    combo.value=select.value;
+    combo.dispatchEvent(new Event('change'));
+   });
+  }
+ };
+ var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>
