@@ -10,6 +10,11 @@
 @media(min-width:521px){#fxRates,#rates{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}}@media(max-width:520px){#fxRates,#rates{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.rate{min-width:0;padding:9px 7px}#fxRates .rate strong{font-size:11px}#fxRates .rate b{font-size:12px}#fxRates .rate small{font-size:10px}}
 .rate.price-up{border-color:#168b61;background:linear-gradient(110deg,#0b1422,#103326)}.rate.price-up strong{color:#39d98a}.rate.price-down{border-color:#b54858;background:linear-gradient(110deg,#0b1422,#3a1c27)}.rate.price-down strong{color:#ff6578}.rate.price-up strong,.rate.price-down strong{transition:color .25s ease}main.wrap{display:block!important;visibility:visible!important;opacity:1!important;min-height:100vh}main.wrap>header,main.wrap>section{visibility:visible!important;opacity:1!important}main.wrap>header{display:flex!important}main.wrap>section{display:block!important}#realAccountPanel[hidden]{display:none!important}
 </style>
+<style id="javana-language-style">
+#javana-language{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2147483647;background:#102944;color:#fff;border:1px solid #d5b45f;border-radius:12px;padding:7px 10px;font:12px Tahoma,Arial,sans-serif;box-shadow:0 4px 16px #0006;max-width:calc(100vw - 20px)}
+#javana-language select{max-width:132px;background:#0b1c30;color:#fff;border:1px solid #58708a;border-radius:8px;padding:6px;font:12px Tahoma,Arial,sans-serif}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget .goog-te-combo{margin:0!important}
+</style>
 </head>
 <body><main class="wrap">
 <header class="top"><div class="brand">JAVANA EXCHANGE<small>صرافی مستقل جوانا</small></div><a class="back" href="./index.html" role="button" onclick="window.location.assign(new URL('index.html', window.location.href).href); return false;">بازگشت به جوانا</a></header>
@@ -155,4 +160,22 @@ function connectCryptoStream(){
  cryptoSocket.onerror=()=>{try{cryptoSocket.close()}catch(e){}};
 }
 async function load(){const results=await Promise.allSettled([fetch('https://api.binance.com/api/v3/ticker/price?symbols='+encodeURIComponent(JSON.stringify(['BTCUSDT','ETHUSDT','TRXUSDT','DOGEUSDT','BNBUSDT','XRPUSDT','SOLUSDT','ADAUSDT','LINKUSDT','LTCUSDT','AVAXUSDT','DOTUSDT','BCHUSDT','XLMUSDT']))),fetch('https://open.er-api.com/v6/latest/USD')]);const a=results[0].status==='fulfilled'?results[0].value:null,b=results[1].status==='fulfilled'?results[1].value:null;try{if(a&&a.ok){const rows=await a.json();rows.forEach(x=>prices[x.symbol.replace('USDT','')]=Number(x.price))}}catch(e){}try{if(b&&b.ok){const d=await b.json();rates=d.rates||{};fxMeta=d}}catch(e){}render();if(!a&&!b)toast('دریافت نرخ‌ها ناموفق بود؛ اتصال اینترنت را بررسی کن')}function trade(side){const k=$('asset').value,p=prices[k],amount=Number($('amount').value);if(!p||!amount||amount<=0){toast('قیمت یا مبلغ معتبر نیست');return}const qty=amount/p;account.positions[k]??={qty:0,avg:p};const pos=account.positions[k];if(side==='buy'){if(amount>account.cash){toast('موجودی آزمایشی کافی نیست');return}pos.avg=(pos.avg*pos.qty+p*qty)/(pos.qty+qty||1);pos.qty+=qty;account.cash-=amount}else{if(qty>pos.qty){toast('موجودی این دارایی برای فروش کافی نیست');return}pos.qty-=qty;account.cash+=amount;if(pos.qty<1e-10)delete account.positions[k]}localStorage.setItem('javana_exchange_demo',JSON.stringify(account));render();toast(side==='buy'?'خرید آزمایشی ثبت شد':'فروش آزمایشی ثبت شد')}function setAccountMode(mode){const real=mode==='real';$('demoAccountPanel').hidden=real;$('realAccountPanel').hidden=!real;$('demoTab').classList.toggle('active',!real);$('realTab').classList.toggle('active',real)}$('demoTab').onclick=()=>setAccountMode('demo');$('realTab').onclick=()=>setAccountMode('real');$('realConnect').onclick=()=>{const provider=$('realProvider').value;if(!provider){$('realConnectNote').textContent='ابتدا صرافی یا بروکر موردنظرت را انتخاب کن.';toast('ابتدا ارائه‌دهنده را انتخاب کن');return}const labels={binance:'Binance',coinbase:'Coinbase',kraken:'Kraken',forex:'بروکر فارکس'};$('realConnectNote').textContent='ارائه‌دهنده انتخاب‌شده: '+labels[provider]+' · برای فعال‌سازی معامله واقعی، اتصال API امن سمت سرور و مجوزهای حساب لازم است. هنوز هیچ اتصال یا سفارشی انجام نشده است.';toast('ارائه‌دهنده انتخاب شد؛ اتصال واقعی هنوز راه‌اندازی نشده است')};function chart(){const p=new URLSearchParams({symbol:$('chartAsset').value,interval:'5',hidesidetoolbar:'1',symboledit:'1',saveimage:'0',theme:'dark',style:'1',timezone:'Etc/UTC',withdateranges:'1',locale:'en'});$('chart').src='https://www.tradingview.com/widgetembed/?'+p.toString()}$('refresh').onclick=load;$('search').oninput=render;$('fxSearch').oninput=render;$('fxAmount').oninput=convertFx;$('fxFrom').onchange=convertFx;$('fxTo').onchange=convertFx;$('fxRates').onclick=e=>{const b=e.target.closest('[data-fx]');if(!b)return;const p=b.dataset.fx;$('chartAsset').value='FX:'+p;chart();$('chart').scrollIntoView({behavior:'smooth',block:'center'})};setupConverter();$('asset').onchange=render;$('buy').onclick=()=>trade('buy');$('sell').onclick=()=>trade('sell');$('reset').onclick=()=>{if(confirm('حساب آزمایشی به ۱۰۰۰ USDT برگردد؟')){account={cash:1000,positions:{},spent:0};localStorage.setItem('javana_exchange_demo',JSON.stringify(account));render()}};$('chartAsset').onchange=chart;chart();load();connectCryptoStream();loadLiveForex();setInterval(load,30000);})();</script>
+<div id="javana-language" aria-label="انتخاب زبان">🌐 <select id="javana-language-select" aria-label="Language"><option value="">زبان / Language</option><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ru">Русский</option><option value="ur">اردو</option></select><span id="google_translate_element" style="display:none"></span></div>
+<script>
+(function(){
+ var select=document.getElementById('javana-language-select');
+ window.googleTranslateElementInit=function(){
+  if(window.google&&google.translate&&google.translate.TranslateElement){
+   new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en,ar,zh-CN,ru,ur',autoDisplay:false},'google_translate_element');
+   select.addEventListener('change',function(){
+    var combo=document.querySelector('.goog-te-combo');
+    if(!combo)return;
+    combo.value=select.value;
+    combo.dispatchEvent(new Event('change'));
+   });
+  }
+ };
+ var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;document.head.appendChild(s);
+})();
+</script>
 </body></html>
