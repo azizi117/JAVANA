@@ -29,4 +29,4 @@ body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 .hotspot-home:active{background:rgba(255,255,255,.08);border-radius:14px;}
 
 /* Central plus button opens the Creative Hub without changing the home artwork. */
-.hotspot-create{top:87.5% !important;left:39% !important;right:auto !important;bottom:auto !important;width:22% !important;height:12% !important;z-index:2147483648 !important;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;touch-action:manipulation !important;}
+.hotspot-create{top:85% !important;left:35% !important;right:auto !important;bottom:auto !important;width:30% !important;height:15% !important;z-index:2147483647 !important;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;touch-action:manipulation !important;cursor:pointer !important;}
