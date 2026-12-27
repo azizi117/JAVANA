@@ -3,14 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#03172d">
-<title>پروفایل | JAVANA</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#071426">
+<title>پروفایل من | JAVANA</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#244866 0,#0b2035 42%,#040c17 100%);color:#f4f7fc}
+button,input,textarea{font:inherit}.page{width:min(100%,760px);margin:auto;padding:16px 15px 92px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:3px 0 17px}.brand{font-size:20px;font-weight:900;letter-spacing:1.5px}.brand small{display:block;color:#9eb4cb;font-size:10px;font-weight:400;letter-spacing:0;margin-top:4px}.back{color:#eaf3ff;text-decoration:none;background:#142b43;border:1px solid #34516e;border-radius:13px;padding:10px 13px;font-size:12px}
+.profile-card{overflow:hidden;border:1px solid #35516d;border-radius:23px;background:linear-gradient(145deg,#142d46,#0b1b2d);box-shadow:0 18px 45px #0005}
+.cover{height:150px;position:relative;background:linear-gradient(120deg,#285778,#172d4a 55%,#806b43);background-size:cover;background-position:center}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071426aa,transparent 65%)}
+.cover-edit{position:absolute;z-index:1;left:12px;top:12px;border:1px solid #ffffff55;background:#071426bb;color:#fff;border-radius:12px;padding:8px 11px;font-size:11px;cursor:pointer}
+.identity{padding:0 18px 18px;position:relative}.avatar-wrap{width:102px;height:102px;margin-top:-49px;position:relative;border:4px solid #10263c;border-radius:50%;background:#213d57;z-index:2}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.avatar-edit{position:absolute;bottom:0;left:0;width:31px;height:31px;border:2px solid #10263c;border-radius:50%;background:#d2b16d;color:#102033;display:grid;place-items:center;cursor:pointer;font-size:16px}
+.name-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}.name{font-size:20px;font-weight:900}.verified{color:#79c9ff;font-size:16px}.username{color:#a7bbcf;font-size:12px;margin-top:5px;direction:ltr;text-align:right}
+.bio{font-size:12px;line-height:2;color:#d0dce8;margin:13px 0 9px;white-space:pre-wrap}.meta{display:flex;flex-wrap:wrap;gap:12px;color:#9fb3c7;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.stat{padding:12px 5px;text-align:center;border:1px solid #2c4560;border-radius:14px;background:#0a1a2a}.stat b{display:block;font-size:17px}.stat span{font-size:10px;color:#9fb3c7;display:block;margin-top:5px}
+.actions{display:flex;gap:9px;margin-top:14px}.primary,.secondary{flex:1;border:0;border-radius:13px;padding:12px 8px;font-size:12px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(100deg,#d9bd7d,#a9884b);color:#172130}.secondary{background:#19344f;border:1px solid #385673;color:#eef6ff}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{font-size:14px;margin:0}.section-head span{font-size:10px;color:#9fb3c7}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool{display:flex;align-items:center;gap:11px;text-align:right;padding:14px 12px;border:1px solid #29435d;border-radius:16px;background:linear-gradient(145deg,#142c43,#0b1a2a);color:#f3f7fc;cursor:pointer}.tool-icon{width:39px;height:39px;flex:none;border-radius:12px;display:grid;place-items:center;background:#b99a5c;color:#142235;font-size:19px}.tool b{font-size:11px;display:block}.tool small{font-size:9px;color:#9fb3c7;display:block;margin-top:5px}
+.note{font-size:10px;color:#8fa5ba;line-height:1.9;text-align:center;margin:18px 8px}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:#020812d9;backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.dialog{width:min(100%,440px);max-height:90vh;overflow:auto;border:1px solid #52647a;border-radius:21px;padding:19px;background:linear-gradient(145deg,#18334d,#0b1929);box-shadow:0 24px 70px #0009}.dialog h2{font-size:17px;margin:0 0 16px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#b8c9da}.field input,.field textarea{width:100%;min-width:0;border:1px solid #38536e;border-radius:11px;background:#081727;color:#fff;padding:11px;font-size:12px;outline:none}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#d0b16d}.dialog-actions{display:flex;gap:9px;margin-top:17px}.dialog-actions button{flex:1;border:0;border-radius:11px;padding:12px;cursor:pointer;font-weight:bold;font-size:12px}.save{background:#d2b16d;color:#142235}.cancel{background:#203a54;color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d2b16d;color:#132338;padding:11px 17px;border-radius:13px;font-size:11px;font-weight:bold;z-index:40;display:none}.toast.show{display:block}
+@media(min-width:560px){.cover{height:190px}.identity{padding:0 24px 22px}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 <body>
-<main class="page-screen" aria-label="پروفایل">
-  <img class="page-art" src="assets/file_000000001350920a81f66d88e519ca7d.png" alt="صفحه پروفایل">
+<main class="page">
+<header class="top"><div class="brand">JAVANA<small>پروفایل شخصی من</small></div><a class="back" href="./index.html">← بازگشت به خانه</a></header>
+<section class="profile-card">
+ <div class="cover" id="cover"><button class="cover-edit" id="coverButton" type="button">✎ تغییر عکس کاور</button></div>
+ <div class="identity">
+  <div class="avatar-wrap"><img class="avatar" id="avatar" alt="عکس پروفایل" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23213d57'/%3E%3Ccircle cx='50' cy='37' r='19' fill='%23b9c9d8'/%3E%3Cpath d='M15 100c2-25 16-38 35-38s33 13 35 38' fill='%23b9c9d8'/%3E%3C/svg%3E"><button class="avatar-edit" id="avatarButton" type="button" aria-label="تغییر عکس پروفایل">✎</button></div>
+  <div class="name-line"><span class="name" id="displayName">کاربر جوانا</span><span class="verified" title="پروفایل جوانا">✦</span></div>
+  <div class="username" id="displayUsername">@javana_user</div>
+  <p class="bio" id="displayBio">به دنیای من در جوانا خوش آمدی ✨</p>
+  <div class="meta"><span id="displayCity">⌖ شهر خود را اضافه کنید</span><span id="displayBirthday">▦ تاریخ تولد ثبت نشده</span></div>
+  <div class="stats"><div class="stat"><b>۰</b><span>پست‌ها</span></div><div class="stat"><b>۰</b><span>دنبال‌کننده</span></div><div class="stat"><b>۰</b><span>دنبال‌شوندگان</span></div></div>
+  <div class="actions"><button class="primary" id="editButton" type="button">✎ ویرایش پروفایل</button><button class="secondary" id="shareButton" type="button">اشتراک‌گذاری پروفایل</button></div>
+ </div>
+</section>
+<div class="section-head"><h2>مدیریت پروفایل</h2><span>شخصی‌سازی حساب</span></div>
+<section class="tools">
+ <button class="tool" id="photoTool" type="button"><span class="tool-icon">▧</span><span><b>تغییر عکس پروفایل</b><small>انتخاب از گالری گوشی</small></span></button>
+ <button class="tool" id="editTool" type="button"><span class="tool-icon">✎</span><span><b>ویرایش نام و مشخصات</b><small>نام، نام کاربری، بیو و...</small></span></button>
+ <button class="tool" id="coverTool" type="button"><span class="tool-icon">▤</span><span><b>تغییر عکس کاور</b><small>تصویر بالای پروفایل</small></span></button>
+ <button class="tool" id="privacyTool" type="button"><span class="tool-icon">♙</span><span><b>حریم خصوصی</b><small>مدیریت نمایش اطلاعات</small></span></button>
+ <button class="tool" id="qrTool" type="button"><span class="tool-icon">▦</span><span><b>کد اختصاصی پروفایل</b><small>اشتراک‌گذاری آسان لینک</small></span></button>
+ <button class="tool" id="awardsTool" type="button"><span class="tool-icon">♛</span><span><b>مدال‌ها و افتخارات</b><small>دستاوردهای حساب کاربری</small></span></button>
+</section>
+<p class="note">تغییرات پروفایل روی همین دستگاه ذخیره می‌شوند. برای همگام‌سازی بین دستگاه‌ها، اتصال به حساب کاربری و سرور لازم است.</p>
 </main>
-<a class="page-home-link" href="index.html">بازگشت به خانه</a>
-</body>
-</html>
+<input type="file" id="avatarFile" accept="image/*" hidden><input type="file" id="coverFile" accept="image/*" hidden>
+<div class="overlay" id="editOverlay" role="dialog" aria-modal="true" aria-labelledby="editTitle"><form class="dialog" id="editForm">
+<h2 id="editTitle">ویرایش اطلاعات پروفایل</h2>
+<div class="fields">
+<div class="field"><label for="firstName">نام</label><input id="firstName" maxlength="35" placeholder="نام"></div>
+<div class="field"><label for="lastName">نام خانوادگی</label><input id="lastName" maxlength="45" placeholder="نام خانوادگی"></div>
+<div class="field full"><label for="username">نام کاربری</label><input id="username" maxlength="30" placeholder="username" dir="ltr"></div>
+<div class="field full"><label for="bio">بیوگرافی</label><textarea id="bio" maxlength="180" placeholder="چند خط درباره خودت..."></textarea></div>
+<div class="field"><label for="birthday">تاریخ تولد</label><input id="birthday" type="date"></div>
+<div class="field"><label for="city">شهر</label><input id="city" maxlength="45" placeholder="مثلاً تهران"></div>
+<div class="field full"><label for="socialLink">لینک دلخواه</label><input id="socialLink" maxlength="180" placeholder="https://..." dir="ltr"></div>
+</div>
+<div class="dialog-actions"><button class="save" type="submit">ذخیره تغییرات</button><button class="cancel" id="cancelEdit" type="button">انصراف</button></div>
+</form></div>
+<div class="overlay" id="infoOverlay" role="dialog" aria-modal="true"><div class="dialog"><h2 id="infoTitle">جوانا</h2><p id="infoText" style="font-size:12px;line-height:2;color:#c3d1df"></p><div class="dialog-actions"><button class="save" id="closeInfo" type="button">متوجه شدم</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id), KEY='javana_profile_v1';
+ const defaults={firstName:'کاربر',lastName:'جوانا',username:'javana_user',bio:'به دنیای من در جوانا خوش آمدی ✨',birthday:'',city:'',socialLink:'',avatar:'',cover:''};
+ let data={...defaults};
+ try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+ const showToast=msg=>{const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){showToast('حافظه دستگاه پر است؛ تصویر کوچک‌تری انتخاب کنید.');return false}};
+ const render=()=>{
+  $('displayName').textContent=[data.firstName,data.lastName].filter(Boolean).join(' ')||'کاربر جوانا';
+  $('displayUsername').textContent='@'+(data.username||'javana_user').replace(/^@/,'');
+  $('displayBio').textContent=data.bio||'هنوز بیوگرافی ثبت نشده است.';
+  $('displayCity').textContent=data.city?'⌖ '+data.city:'⌖ شهر ثبت نشده';
+  $('displayBirthday').textContent=data.birthday?'▦ '+new Date(data.birthday+'T00:00:00').toLocaleDateString('fa-IR'):'▦ تاریخ تولد ثبت نشده';
+  if(data.avatar)$('avatar').src=data.avatar;
+  if(data.cover)$('cover').style.backgroundImage='url("'+data.cover+'")';
+ };
+ const openEdit=()=>{['firstName','lastName','username','bio','birthday','city','socialLink'].forEach(k=>$(k).value=data[k]||'');$('editOverlay').classList.add('show')};
+ const closeEdit=()=>$('editOverlay').classList.remove('show');
+ $('editButton').onclick=openEdit;$('editTool').onclick=openEdit;$('cancelEdit').onclick=closeEdit;
+ $('editForm').addEventListener('submit',e=>{e.preventDefault();['firstName','lastName','username','bio','birthday','city','socialLink'].forEach(k=>data[k]=$(k).value.trim());data.username=data.username.replace(/^@/,'').replace(/\s/g,'_');if(data.socialLink&&!/^https?:\/\//i.test(data.socialLink))data.socialLink='https://'+data.socialLink;if(save()){render();closeEdit();showToast('تغییرات پروفایل ذخیره شد ✓')}});
+ const compress=(file,max,quality)=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',quality))};img.src=reader.result};reader.readAsDataURL(file)});
+ const choose=(kind)=>$(kind==='avatar'?'avatarFile':'coverFile').click();
+ $('avatarButton').onclick=()=>choose('avatar');$('photoTool').onclick=()=>choose('avatar');$('coverButton').onclick=()=>choose('cover');$('coverTool').onclick=()=>choose('cover');
+ $('avatarFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{data.avatar=await compress(f,600,.78);if(save()){render();showToast('عکس پروفایل تغییر کرد ✓')}}catch(err){showToast('خواندن تصویر ناموفق بود')}e.target.value=''};
+ $('coverFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{data.cover=await compress(f,1400,.72);if(save()){render();showToast('عکس کاور تغییر کرد ✓')}}catch(err){showToast('خواندن تصویر ناموفق بود')}e.target.value=''};
+ const info=(title,msg)=>{$('infoTitle').textContent=title;$('infoText').textContent=msg;$('infoOverlay').classList.add('show')};
+ $('closeInfo').onclick=()=>$('infoOverlay').classList.remove('show');
+ $('privacyTool').onclick=()=>info('حریم خصوصی','تنظیمات خصوصی‌سازی و مدیریت نمایش پروفایل در نسخه فعلی هنوز به سامانه حساب کاربری متصل نیست.');
+ $('qrTool').onclick=()=>{if(navigator.share)navigator.share({title:'پروفایل جوانا',text:'پروفایل من در جوانا',url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>showToast('لینک پروفایل کپی شد ✓')).catch(()=>info('لینک پروفایل',location.href));else info('لینک پروفایل',location.href)};
+ $('shareButton').onclick=()=>$('qrTool').click();
+ $('awardsTool').onclick=()=>info('مدال‌ها و افتخارات','بخش مدال‌ها در طراحی پروفایل آماده شده و با راه‌اندازی سیستم امتیازدهی جوانا فعال می‌شود.');
+ render();
+})();
+</script>
+</body></html>
