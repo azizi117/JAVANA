@@ -7,7 +7,12 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#123b65,#061326 48%,#020914);color:#f4f7ff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
 .wrap{max-width:760px;margin:auto;padding:18px 15px 40px}.top{display:flex;align-items:center;gap:12px;margin:5px 0 20px}.back{border:1px solid #d9b85d;color:#ffe7a0;background:linear-gradient(145deg,#5b4515,#17130a);border-radius:16px;padding:13px 18px;font-size:18px;font-weight:bold;text-decoration:none;box-shadow:0 0 18px #d5a83b44}.brand{margin-right:auto;text-align:left;color:#f4d681;font-size:12px;letter-spacing:2px}.hero{border:1px solid #c9a64e88;background:linear-gradient(135deg,#102d4bdf,#101827ee);border-radius:24px;padding:20px;box-shadow:0 12px 35px #0008}.hero h1{margin:0 0 8px;color:#ffe19a;font-size:25px}.muted{color:#aabbd0;font-size:13px;line-height:1.9}.create{width:100%;margin-top:16px;border:1px solid #ffe29a;border-radius:17px;padding:15px;background:linear-gradient(110deg,#8a641c,#e7c56e,#765016);color:#171006;font-size:17px;font-weight:bold;cursor:pointer}.search{width:100%;margin:16px 0;padding:14px 16px;border-radius:15px;border:1px solid #315575;background:#091b30;color:white;font-size:15px}.tabs,.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.tab,.chip{white-space:nowrap;border:1px solid #315575;border-radius:30px;background:#0c2036;color:#cbd8e8;padding:10px 15px;cursor:pointer}.tab.active,.chip.active{background:#d6b45e;color:#17120a;border-color:#ffe6a1}.section{display:flex;justify-content:space-between;align-items:center;margin:15px 2px 10px}.section h2{font-size:17px;color:#f2d58c}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.group{border:1px solid #284766;background:linear-gradient(145deg,#102943,#091727);border-radius:19px;padding:14px;min-width:0}.avatar{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#214d78,#b58a37);font-size:25px;margin-bottom:10px}.group h3{margin:0 0 6px;font-size:15px}.group p{margin:0;color:#9eb2c8;font-size:12px;line-height:1.7;min-height:40px}.meta{font-size:11px;color:#d9bd72;margin:10px 0}.join{width:100%;padding:10px;border-radius:12px;border:1px solid #d4b45e;background:#132b43;color:#ffe39a;font-weight:bold;cursor:pointer}.join.joined{background:#173c35;color:#a8f0ce;border-color:#4b9b7a}.empty{color:#91a7bf;text-align:center;padding:25px;grid-column:1/-1}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.dialog{width:min(100%,480px);background:#0b1c30;border:1px solid #d5b45f;border-radius:22px;padding:20px}.dialog h2{color:#f3d68b;margin-top:0}.field{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #315575;background:#061426;color:white}.actions{display:flex;gap:9px;margin-top:12px}.actions button{flex:1;padding:12px;border-radius:12px;border:1px solid #c8a651;background:#b88d35;color:#160f04;font-weight:bold}.actions .cancel{background:#122941;color:#dce8f5;border-color:#315575}
 @media(max-width:420px){.cards{grid-template-columns:1fr}.group{display:grid;grid-template-columns:54px 1fr;column-gap:12px}.avatar{grid-row:span 3}.meta{margin:4px 0}.join{grid-column:1/-1}}
-</style></head>
+</style><style id="javana-language-style">
+#javana-language{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2147483647;background:#102944;color:#fff;border:1px solid #d5b45f;border-radius:12px;padding:7px 10px;font:12px Tahoma,Arial,sans-serif;box-shadow:0 4px 16px #0006;max-width:calc(100vw - 20px)}
+#javana-language select{max-width:132px;background:#0b1c30;color:#fff;border:1px solid #58708a;border-radius:8px;padding:6px;font:12px Tahoma,Arial,sans-serif}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget .goog-te-combo{margin:0!important}
+</style>
+</head>
 <body><main class="wrap">
 <header class="top"><a class="back" href="./index.html">❮ بازگشت</a><div class="brand">JAVANA<br>COMMUNITIES</div></header>
 <section class="hero"><h1>گروه‌های جوانا</h1><div class="muted">جامعه خودت رو پیدا کن، با دوستانت گفتگو کن و گروه اختصاصی بساز.</div><button class="create" id="createBtn">＋ ساخت گروه جدید</button></section>
@@ -35,4 +40,22 @@ document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;d
 $('#search').oninput=render;$('#createBtn').onclick=()=>$('#modal').classList.add('open');$('#closeBtn').onclick=()=>$('#modal').classList.remove('open');
 $('#groupForm').onsubmit=e=>{e.preventDefault();const name=$('#gname').value.trim();if(!name)return;const g={id:'local-'+Date.now(),name,desc:$('#gdesc').value.trim()||'گروه تازه ساخته‌شده در جوانا',cat:$('#gcat').value,privacy:$('#gprivacy').value,members:1,icon:'🌟',owner:true};groups.unshift(g);joined.push(g.id);localStorage.setItem('javana_groups_v1',JSON.stringify(groups));localStorage.setItem('javana_joined_groups_v1',JSON.stringify(joined));$('#groupForm').reset();$('#modal').classList.remove('open');tab='mine';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));render()};
 render();
-</script></body></html>
+</script><div id="javana-language" aria-label="انتخاب زبان">🌐 <select id="javana-language-select" aria-label="Language"><option value="">زبان / Language</option><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ru">Русский</option><option value="ur">اردو</option></select><span id="google_translate_element" style="display:none"></span></div>
+<script>
+(function(){
+ var select=document.getElementById('javana-language-select');
+ window.googleTranslateElementInit=function(){
+  if(window.google&&google.translate&&google.translate.TranslateElement){
+   new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en,ar,zh-CN,ru,ur',autoDisplay:false},'google_translate_element');
+   select.addEventListener('change',function(){
+    var combo=document.querySelector('.goog-te-combo');
+    if(!combo)return;
+    combo.value=select.value;
+    combo.dispatchEvent(new Event('change'));
+   });
+  }
+ };
+ var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;document.head.appendChild(s);
+})();
+</script>
+</body></html>
