@@ -1,41 +1,14 @@
-/* صفحه اصلی جوانا - تصویر اصلی کمی بزرگ‌تر، با حفظ نسبت تصویر */
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  width: 100%;
-  min-height: 100%;
-  background: #020b18;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-x: hidden;
-}
-
-.home-screen {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background: #020b18;
-}
-
-.home-art {
-  display: block;
-  flex: 0 0 auto;
-  width: 109%;
-  max-width: 829px;
-  height: auto;
-  margin: 0 auto;
-  object-fit: contain;
-}
+/* صفحه اصلی جوانا و صفحات داخلی */
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; background: #020b18; }
+body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
+.home-screen { display:flex; justify-content:center; align-items:flex-start; width:100%; min-height:100vh; min-height:100svh; margin:0; padding:0; overflow:hidden; background:#020b18; }
+.home-stage { position:relative; flex:0 0 auto; width:109%; max-width:829px; }
+.home-art { display:block; width:100%; height:auto; margin:0 auto; }
+.home-hotspot { position:absolute; bottom:0.5%; height:8.5%; z-index:2; display:block; background:transparent; }
+.hotspot-profile { right:0; width:33.333%; }
+.hotspot-explore { right:33.333%; width:33.333%; }
+.hotspot-more { left:0; width:33.333%; }
+.page-screen { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; background:#020b18; }
+.page-art { display:block; width:100%; max-width:760px; height:auto; }
+.page-home-link { position:fixed; right:14px; bottom:14px; z-index:5; padding:10px 16px; border-radius:24px; color:#fff; background:#153b61; text-decoration:none; font:16px sans-serif; }
