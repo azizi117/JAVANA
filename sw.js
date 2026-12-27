@@ -1,4 +1,4 @@
-const CACHE='javana-image-size-1-5-v30';
+const CACHE='javana-image-size-1-5-v31';
 const ASSETS=['./','./index.html','./profile.html','./explore.html','./more.html','./styles.css?v=28','./manifest.json','./assets/file_000000009080920ca59988c0a38d9027.png','./assets/Screenshot_۲۰۲۶-۱۲-۲۷-۲۰-۲۴-۵۲-۹۰۶_com.miui.gallery.jpg','./assets/file_000000001350920a81f66d88e519ca7d.png','./assets/file_000000001e8c9243b845571ec87bf4e2.png','./assets/file_0000000049a0920ca171d217124ad249.png','./assets/icon.svg'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS);await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
