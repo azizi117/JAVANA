@@ -1,0 +1,3 @@
+// JAVANA uses its own Supabase project. Never put a service_role key here.
+window.JAVANA_SUPABASE_URL = 'PASTE_YOUR_NEW_JAVANA_SUPABASE_PROJECT_URL';
+window.JAVANA_SUPABASE_ANON_KEY = 'PASTE_YOUR_JAVANA_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
