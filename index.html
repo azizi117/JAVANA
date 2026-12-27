@@ -12,15 +12,15 @@
 <body>
 <main class="home-screen" aria-label="صفحه اصلی جوانا">
   <div class="home-stage">
-    <img class="home-art" src="assets/file_000000009080920ca59988c0a38d9027.png" alt="صفحه اصلی جوانا">
-    <a class="home-hotspot hotspot-profile" href="profile.html" aria-label="پروفایل"></a>
-    <a class="home-hotspot hotspot-explore" href="explore.html" aria-label="اکتشافات"></a>
-    <a class="home-hotspot hotspot-more" href="more.html" aria-label="بیشتر"></a>
+    <img class="home-art" src="assets/file_000000009080920ca59988c0a38d9027.png" alt="صفحه اصلی جوانا" draggable="false">
+    <a class="home-hotspot hotspot-profile" href="./profile.html" aria-label="پروفایل" title="پروفایل"></a>
+    <a class="home-hotspot hotspot-explore" href="./explore.html" aria-label="اکتشافات" title="اکتشافات"></a>
+    <a class="home-hotspot hotspot-more" href="./more.html" aria-label="بیشتر" title="بیشتر"></a>
   </div>
 </main>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(reg => reg.update()).catch(() => {}));
 }
 </script>
 </body>
