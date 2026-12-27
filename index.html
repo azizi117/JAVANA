@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="جوانا؛ جایی برای ارتباط، خلاقیت و سرگرمی جوان‌ها">
+  <title>جوانا | JAVANA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="جوانا">
+        <span class="brand-mark">ج</span><span>جوانا</span><small>JAVANA</small>
+      </a>
+      <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span> خانه</button>
+      <button class="nav-link" data-page="explore"><span class="nav-icon">⌕</span> کشف کن</button>
+      <button class="nav-link" data-page="reels"><span class="nav-icon">▷</span> ویدیوها</button>
+      <button class="nav-link" data-page="messages"><span class="nav-icon">◌</span> پیام‌ها <i class="nav-dot"></i></button>
+      <button class="nav-link" data-page="challenges"><span class="nav-icon">✳</span> چالش‌ها</button>
+      <button class="nav-link" data-page="market"><span class="nav-icon">◇</span> بازارچه</button>
+      <button class="nav-link" data-page="profile"><span class="nav-icon">♙</span> پروفایل</button>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar avatar-self">؟</div><div><b>مهمان جوانا</b><small>به جمع ما خوش آمدی</small></div></div>
+        <button class="outline-btn" id="loginBtn">ورود / ثبت‌نام</button>
+        <p>ساخته‌شده برای نسل تازه ✦</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">ج</span><b>جوانا</b></div>
+        <label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="جست‌وجوی آدم‌ها، موضوع‌ها و هشتگ‌ها..." aria-label="جست‌وجو"><kbd>⌘ K</kbd></label>
+        <div class="top-actions"><button class="icon-btn" aria-label="اعلان‌ها" id="notificationBtn">♧<i></i></button><button class="create-btn" id="createBtn">＋ <span>ساخت پست</span></button></div>
+      </header>
+
+      <div class="content-grid">
+        <section class="feed-column">
+          <div class="welcome-row"><div><span class="eyebrow">فضای خودت، آدم‌های خودت</span><h1 id="pageTitle">سلام، به جوانا خوش اومدی <span>✦</span></h1><p id="pageSubtitle">اینجا ایده‌ها دیده می‌شن و دوستی‌ها شکل می‌گیرن.</p></div><div class="date-chip">نسل تازه، شروع تازه <span>✦</span></div></div>
+
+          <section class="stories-panel">
+            <div class="section-heading"><div><h2>لحظه‌های کوتاه</h2><p>از حال و هوای دوستانت باخبر شو</p></div><button class="text-btn" id="allStories">مشاهده همه ←</button></div>
+            <div class="stories" id="stories">
+              <button class="story add-story" id="addStory"><span class="story-ring"><b>＋</b></span><small>استوری تو</small></button>
+              <button class="story"><span class="story-ring ring-purple"><b>س</b></span><small>سارا</small></button>
+              <button class="story"><span class="story-ring ring-orange"><b>ا</b></span><small>امیر</small></button>
+              <button class="story"><span class="story-ring ring-blue"><b>ن</b></span><small>نیلوفر</small></button>
+              <button class="story"><span class="story-ring ring-pink"><b>م</b></span><small>محمد</small></button>
+              <button class="story"><span class="story-ring ring-green"><b>ر</b></span><small>رها</small></button>
+              <button class="story"><span class="story-ring ring-yellow"><b>آ</b></span><small>آرین</small></button>
+            </div>
+          </section>
+
+          <div class="feed-toolbar"><div class="feed-tabs"><button class="feed-tab active" data-filter="for-you">برای تو</button><button class="feed-tab" data-filter="following">دنبال‌شده‌ها</button><button class="feed-tab" data-filter="popular">محبوب‌ها</button></div><button class="filter-btn" id="filterBtn">☷ <span>فیلتر</span></button></div>
+
+          <div id="feed">
+            <article class="post-card" data-post="1">
+              <div class="post-head"><div class="user-line"><div class="avatar avatar-purple">س</div><div><b>سارا احمدی <span class="verified">✓</span></b><small>@sara_art · ۲ ساعت پیش</small></div></div><button class="more-btn" aria-label="بیشتر">•••</button></div>
+              <p class="post-text">گاهی یه شروع کوچیک، می‌تونه قشنگ‌ترین اتفاق زندگی باشه. امروز تصمیم گرفتم بیشتر خلق کنم و کمتر نگران نتیجه باشم. ✨ <a>#حال_خوب</a></p>
+              <div class="post-art art-sunset"><div class="art-copy"><span>TAKE A BREATH</span><strong>همه‌چی<br>از همین‌جا<br><em>شروع می‌شه.</em></strong><small>یک قدم برای خودت بردار ✦</small></div><div class="sun"></div></div>
+              <div class="post-stats"><span>❤ ۲۴۸ پسند</span><span>۳۲ دیدگاه · ۱۸ بار بازنشر</span></div>
+              <div class="post-actions"><button class="action-btn like-btn" aria-label="پسندیدن">♡ <span>پسند</span></button><button class="action-btn comment-btn">▢ <span>دیدگاه</span></button><button class="action-btn share-btn">↗ <span>بازنشر</span></button><button class="action-btn save-btn">♧</button></div>
+            </article>
+
+            <article class="post-card" data-post="2">
+              <div class="post-head"><div class="user-line"><div class="avatar avatar-orange">ا</div><div><b>امیر رضایی</b><small>@amir.music · ۴ ساعت پیش</small></div></div><button class="more-btn" aria-label="بیشتر">•••</button></div>
+              <p class="post-text">یه تیکه از تمرین امشبم 🎧 نظرتون چیه؟</p>
+              <div class="music-card"><div class="music-cover">♫</div><div class="music-info"><b>شب‌های روشن</b><small>Amir · قطعه تمرینی</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button class="play-btn" aria-label="پخش">▶</button></div>
+              <div class="post-stats"><span>❤ ۹۶ پسند</span><span>۱۲ دیدگاه</span></div>
+              <div class="post-actions"><button class="action-btn like-btn">♡ <span>پسند</span></button><button class="action-btn comment-btn">▢ <span>دیدگاه</span></button><button class="action-btn share-btn">↗ <span>بازنشر</span></button><button class="action-btn save-btn">♧</button></div>
+            </article>
+          </div>
+          <div class="load-more"><span></span> تازه‌های بیشتری در راهه</div>
+        </section>
+
+        <aside class="right-column">
+          <section class="side-card profile-promo"><div class="promo-glow"></div><span class="eyebrow">عضوی از ما باش</span><h3>داستان تو<br>از اینجا شروع می‌شه.</h3><p>پروفایلت رو بساز، دوستای تازه پیدا کن و لحظه‌هات رو به اشتراک بذار.</p><button class="primary-btn" id="sideJoin">ساخت حساب رایگان <span>←</span></button><div class="member-row"><div class="member-faces"><i>س</i><i>ا</i><i>ن</i><i>م</i></div><small>جامعه‌ای در حال رشد</small></div></section>
+
+          <section class="side-card challenge-card"><div class="section-heading"><div><span class="eyebrow">هر هفته یک ماجرا</span><h3>چالش این هفته</h3></div><span class="challenge-icon">✳</span></div><div class="challenge-art"><span>۷ روز</span><b>۷ روز<br>خلاقیت</b><small>#هفت_روز_من</small></div><p>هر روز یک ایده تازه بساز و با بقیه به اشتراک بذار.</p><div class="challenge-footer"><span>◉ ۱٬۲۸۰ شرکت‌کننده</span><button id="joinChallenge">شرکت می‌کنم ←</button></div></section>
+
+          <section class="side-card trends-card"><div class="section-heading"><div><span class="eyebrow">گفت‌وگوی داغ</span><h3>موضوع‌های محبوب</h3></div><button class="text-btn" id="refreshTrends">تازه‌سازی</button></div><div class="trend"><small>۱ · هنر و طراحی</small><b>#خلاقیت_روز</b><span>۲٫۴ هزار پست</span></div><div class="trend"><small>۲ · سبک زندگی</small><b>#حال_خوب</b><span>۱٫۸ هزار پست</span></div><div class="trend"><small>۳ · موسیقی</small><b>#موزیک_من</b><span>۹۶۰ پست</span></div><div class="trend"><small>۴ · فناوری</small><b>#ایده_نو</b><span>۷۲۰ پست</span></div></section>
+          <footer class="side-footer">درباره جوانا · قوانین · حریم خصوصی<br>© ۲۰۲۶ JAVANA</footer>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <nav class="mobile-nav"><button class="active" data-page="home">⌂<small>خانه</small></button><button data-page="explore">⌕<small>کشف</small></button><button id="mobileCreate" class="mobile-plus">＋</button><button data-page="messages">◌<small>پیام‌ها</small></button><button data-page="profile">♙<small>من</small></button></nav>
+
+  <dialog id="composer" class="modal"><form method="dialog" class="modal-box" id="postForm"><div class="modal-head"><h2>یه چیزی به اشتراک بذار ✨</h2><button class="close-btn" aria-label="بستن">×</button></div><textarea id="postText" placeholder="چی تو ذهنته؟" maxlength="500"></textarea><div class="composer-tools"><span>✦ لحظه‌ات رو با دنیا قسمت کن</span><small id="charCount">۰ / ۵۰۰</small></div><div class="modal-actions"><button type="button" class="outline-btn" id="addPhoto">▧ افزودن عکس</button><button type="submit" class="primary-btn">انتشار پست ↗</button></div></form></dialog>
+
+  <dialog id="authModal" class="modal"><form method="dialog" class="modal-box auth-box"><div class="modal-head"><div class="brand"><span class="brand-mark">ج</span><span>جوانا</span></div><button class="close-btn" aria-label="بستن">×</button></div><h2>به جمع جوانا خوش اومدی!</h2><p>برای شروع، این بخش به‌زودی به ثبت‌نام واقعی متصل می‌شه.</p><label>نام کاربری یا ایمیل<input type="text" placeholder="مثلاً javana_user"></label><label>رمز عبور<input type="password" placeholder="حداقل ۸ کاراکتر"></label><button class="primary-btn full" id="demoLogin" type="button">ادامه <span>←</span></button><small class="muted">نسخه نمایشی · اطلاعات واقعی وارد نکن</small></form></dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
