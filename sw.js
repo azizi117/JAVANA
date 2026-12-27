@@ -1,4 +1,4 @@
-const CACHE='javana-explorer-hub-cache-v68';
+const CACHE='javana-explorer-hub-cache-v69';
 const ASSETS=[
  './','./index.html','./explorer.html','./exchange.html','./profile.html','./explore.html','./more.html','./direct.html',
  './styles.css?v=37','./manifest.json',
