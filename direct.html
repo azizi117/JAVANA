@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06172b">
+<title>دایرکت جوانا | JAVANA</title>
+<style>
+:root{color-scheme:dark;--bg:#061326;--panel:#0b2038;--panel2:#102a47;--line:#1d4162;--blue:#26c6ff;--gold:#e9c56a;--muted:#91a9bf;--white:#f4f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b62 0,#061326 55%);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(18px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;padding:17px 2px 14px;border-bottom:1px solid #24415b}
+.back{width:43px;height:43px;border:1px solid #285579;border-radius:15px;background:#102b48;color:#7ce2ff;font-size:23px}
+.brand{flex:1}.brand b{font-size:20px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.head-actions{display:flex;gap:8px}.round{width:40px;height:40px;border-radius:14px;border:1px solid #285579;background:#102b48;color:#8de7ff;font-size:18px}
+.hero{padding:18px 2px 13px}.hero h1{font-size:22px;margin:0 0 7px}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.search{display:flex;align-items:center;gap:9px;background:#0b2038;border:1px solid #234565;border-radius:16px;padding:0 14px;margin:10px 0 14px}.search span{color:#7edcff;font-size:18px}.search input{width:100%;height:48px;background:transparent;border:0;outline:0;color:white}
+.quick{display:flex;gap:10px;overflow:auto;padding:2px 0 15px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick button{white-space:nowrap;border:1px solid #285174;background:#0c2440;border-radius:13px;padding:10px 14px;color:#c9e8ff;font-size:12px}.quick button.active{background:linear-gradient(120deg,#075b83,#173c69);border-color:#35cfff;color:white}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:9px 2px 12px}.section-head b{font-size:14px}.section-head button{background:none;border:0;color:#6ddcff;font-size:12px}
+.list{display:grid;gap:9px}.chat{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:12px;border:1px solid #1d3e5b;border-radius:18px;background:linear-gradient(120deg,#0d2540,#0a1d33);min-height:78px}.avatar{width:49px;height:49px;flex:0 0 49px;border-radius:17px;display:grid;place-items:center;font-size:21px;font-weight:bold;color:white;background:linear-gradient(135deg,#087da5,#263e83);border:1px solid #53cfff66}.avatar.gold{background:linear-gradient(135deg,#94651b,#51401f)}.avatar.pink{background:linear-gradient(135deg,#9d397c,#3d367e)}.avatar.green{background:linear-gradient(135deg,#16866e,#1e4d75)}
+.info{min-width:0;flex:1}.info strong{display:block;font-size:13px;margin-bottom:7px}.preview{display:block;color:#9bb2c8;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:#8ea7bd;font-size:10px}.unread{background:#18b8ee;color:#031625;border-radius:20px;min-width:19px;height:19px;display:grid;place-items:center;font-weight:bold;padding:0 5px}
+.empty{padding:35px 18px;text-align:center;border:1px dashed #315574;border-radius:18px;color:var(--muted);line-height:2;font-size:13px}
+.notice{font-size:10px;color:#8ea9bf;text-align:center;line-height:1.8;padding:15px 8px}
+.fab{position:fixed;left:max(20px,calc((100vw - 720px)/2 + 20px));bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;border:0;border-radius:20px;background:linear-gradient(135deg,#23d4ff,#0873b8);box-shadow:0 8px 30px #00bfff55;color:#031728;font-size:27px}
+.view{display:none}.view.show{display:block}
+.chat-head{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #21425e}.chat-head .who{flex:1}.chat-head b{font-size:14px}.chat-head small{display:block;color:#6ed7ac;font-size:10px;margin-top:5px}.chat-head button{background:#102b48;border:1px solid #285579;border-radius:13px;width:39px;height:39px;color:#82ddff}
+.messages{height:calc(100dvh - 230px);min-height:260px;overflow:auto;padding:18px 2px;display:flex;flex-direction:column;gap:11px}.bubble{max-width:82%;padding:11px 13px;border-radius:17px;background:#15324f;border:1px solid #285171;font-size:13px;line-height:1.8;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:linear-gradient(135deg,#075d83,#124a70);border-color:#208eb7}.bubble time{display:block;text-align:left;color:#a6c2d7;font-size:9px;margin-top:4px}
+.composer{display:flex;align-items:flex-end;gap:7px;padding:9px;border:1px solid #285174;border-radius:19px;background:#0b2038}.composer textarea{flex:1;resize:none;max-height:110px;min-height:40px;border:0;outline:0;background:transparent;color:white;padding:10px 5px;font-size:13px}.composer button{width:39px;height:39px;border:0;border-radius:13px;background:#123654;color:#7fe1ff;font-size:18px}.composer .send{background:linear-gradient(135deg,#26d4ff,#0873b8);color:#032034}
+.compose-panel{background:#0b2038;border:1px solid #244967;border-radius:20px;padding:16px;margin-top:15px}.compose-panel label{display:block;color:#9db7cd;font-size:12px;margin:12px 0 7px}.compose-panel input,.compose-panel textarea{width:100%;border:1px solid #294d6b;border-radius:13px;background:#07182b;color:white;padding:13px;outline:0}.primary{border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(120deg,#23d4ff,#0873b8);color:#032034;font-weight:bold;margin-top:13px}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#173d5c;border:1px solid #43bce8;color:white;border-radius:13px;padding:11px 16px;font-size:12px;display:none;z-index:10;white-space:nowrap}
+@media(min-width:650px){.app{padding-left:24px;padding-right:24px}.messages{height:calc(100dvh - 250px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><button class="back" id="back" aria-label="بازگشت">›</button><div class="brand"><b>JAVANA <span style="color:#36cfff">DIRECT</span></b><small>پیام‌رسان جوانا</small></div><div class="head-actions"><button class="round" id="savedBtn" title="پیام‌های ذخیره‌شده">☆</button><button class="round" id="settingsBtn" title="تنظیمات">⚙</button></div></header>
+<section id="inbox" class="view show">
+<div class="hero"><h1>دایرکت شما</h1><p>گفت‌وگوها، گروه‌ها و پیام‌های مهمت همیشه اینجا هستند.</p></div>
+<div class="search"><span>⌕</span><input id="search" placeholder="جستجو در پیام‌ها و کاربران..." autocomplete="off"></div>
+<div class="quick" id="filters"><button class="active" data-filter="all">همه پیام‌ها</button><button data-filter="unread">خوانده‌نشده</button><button data-filter="groups">گروه‌ها</button><button data-filter="requests">درخواست‌ها</button><button data-filter="pinned">سنجاق‌شده‌ها</button></div>
+<div class="section-head"><b id="listTitle">گفت‌وگوهای اخیر</b><button id="clearSearch">پاک‌کردن جستجو</button></div>
+<div class="list" id="chatList"></div>
+<div class="notice">پیام‌های این نسخه روی همین دستگاه ذخیره می‌شوند. اتصال و همگام‌سازی بین کاربران به سرور پیام‌رسان نیاز دارد.</div>
+</section>
+<section id="conversation" class="view">
+<div class="chat-head"><button id="chatBack">›</button><div class="avatar" id="chatAvatar">م</div><div class="who"><b id="chatName">گفت‌وگو</b><small id="chatStatus">گفت‌وگوی محلی</small></div><button id="pinBtn" title="سنجاق">⌖</button><button id="callBtn" title="تماس">☎</button><button id="videoBtn" title="تماس تصویری">▣</button></div>
+<div class="messages" id="messages"></div>
+<div class="composer"><button id="emojiBtn" title="ایموجی">☺</button><button id="attachBtn" title="پیوست">＋</button><textarea id="messageInput" rows="1" placeholder="پیامت را بنویس..."></textarea><button class="send" id="sendBtn" title="ارسال">➤</button><input id="fileInput" type="file" accept="image/*,video/*,.pdf,.doc,.docx" hidden></div>
+</section>
+<section id="newMessage" class="view">
+<div class="hero"><h1>پیام جدید</h1><p>یک گفت‌وگوی جدید روی همین دستگاه بساز.</p></div>
+<div class="compose-panel"><label for="newName">نام مخاطب یا گروه</label><input id="newName" placeholder="مثلاً سارا یا گروه دوستان"><label for="newText">پیام اول (اختیاری)</label><textarea id="newText" rows="3" placeholder="سلام!"></textarea><button class="primary" id="createChat">ساخت گفت‌وگو</button></div>
+</section>
+<section id="saved" class="view"><div class="hero"><h1>پیام‌های ذخیره‌شده</h1><p>پیام‌هایی که برای خودت نگه می‌داری.</p></div><div id="savedList" class="list"></div></section>
+<section id="requests" class="view"><div class="hero"><h1>درخواست پیام</h1><p>درخواست‌های جدید پیام در این بخش نمایش داده می‌شوند.</p></div><div class="empty">فعلاً درخواست پیامی نداری.</div></section>
+</div>
+<button class="fab" id="newBtn" aria-label="پیام جدید">＋</button><div class="toast" id="toast"></div>
+<script>
+const KEY='javana_direct_local_v1';
+const seed=[
+{id:'sara',name:'سارا',avatar:'س',tone:'pink',preview:'سلام! خوش اومدی به جوانا 🌸',time:'۲۰:۴۵',unread:2,messages:[{text:'سلام! خوش اومدی به جوانا 🌸',mine:false,time:'۲۰:۴۵'}]},
+{id:'arman',name:'آرمان',avatar:'آ',tone:'gold',preview:'عالیه، بعداً صحبت می‌کنیم',time:'دیروز',unread:0,messages:[{text:'عالیه، بعداً صحبت می‌کنیم',mine:false,time:'دیروز'}]},
+{id:'friends',name:'گروه دوستان',avatar:'👥',tone:'green',preview:'نیما: چه خبر رفقا؟',time:'دوشنبه',unread:0,group:true,messages:[{text:'نیما: چه خبر رفقا؟',mine:false,time:'دوشنبه'}]}
+];
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||{chats:seed,saved:[]}}catch(e){data={chats:seed,saved:[]}}
+if(!Array.isArray(data.chats))data.chats=seed;if(!Array.isArray(data.saved))data.saved=[];
+let active=null,filter='all',view='inbox';
+const $=s=>document.querySelector(s);
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2300)}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('show'));$('#'+id).classList.add('show');view=id;$('#newBtn').style.display=['inbox','saved'].includes(id)?'grid':'none'}
+function renderList(){
+ const q=$('#search').value.trim().toLowerCase();let rows=data.chats.filter(c=>(c.name+' '+c.preview).toLowerCase().includes(q));
+ if(filter==='unread')rows=rows.filter(c=>c.unread);if(filter==='groups')rows=rows.filter(c=>c.group);if(filter==='pinned')rows=rows.filter(c=>c.pinned);if(filter==='requests')rows=[];
+ rows.sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+ $('#listTitle').textContent=filter==='requests'?'درخواست‌ها':'گفت‌وگوهای اخیر';
+ $('#chatList').innerHTML=rows.length?rows.map(c=>'<button class="chat" data-id="'+c.id+'"><span class="avatar '+(c.tone||'')+'">'+esc(c.avatar||c.name[0])+'</span><span class="info"><strong>'+esc(c.name)+(c.pinned?'　⌖':'')+'</strong><span class="preview">'+esc(c.preview||'گفت‌وگوی جدید')+'</span></span><span class="meta">'+esc(c.time||'اکنون')+(c.unread?'<span class="unread">'+c.unread+'</span>':'')+'</span></button>').join(''):'<div class="empty">گفت‌وگویی پیدا نشد.</div>';
+ $('#chatList').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openChat(b.dataset.id));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openChat(id){active=data.chats.find(c=>c.id===id);if(!active)return;active.unread=0;persist();$('#chatName').textContent=active.name;$('#chatAvatar').textContent=active.avatar||active.name[0];$('#chatAvatar').className='avatar '+(active.tone||'');$('#pinBtn').textContent=active.pinned?'⌖':'＋';renderMessages();show('conversation')}
+function renderMessages(){const el=$('#messages');el.innerHTML=(active.messages||[]).map((m,i)=>'<div class="bubble '+(m.mine?'mine':'')+'">'+esc(m.text)+(m.file?'<br><small>📎 '+esc(m.file)+'</small>':'')+'<time>'+esc(m.time||'')+' <button data-save="'+i+'" style="border:0;background:none;color:#b5d8ed">☆</button></time></div>').join('');el.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const m=active.messages[Number(b.dataset.save)];data.saved.push({name:active.name,text:m.text});persist();toast('پیام ذخیره شد')});el.scrollTop=el.scrollHeight}
+function send(text,file=''){if(!active||(!text.trim()&&!file))return;const m={text:text.trim(),file,mine:true,time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})};active.messages.push(m);active.preview=text.trim()||'📎 '+file;active.time='اکنون';persist();$('#messageInput').value='';renderMessages()}
+$('#sendBtn').onclick=()=>send($('#messageInput').value);$('#messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#messageInput').value)}});
+$('#emojiBtn').onclick=()=>{$('#messageInput').value+=' 😊';$('#messageInput').focus()};
+$('#attachBtn').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=e=>{const f=e.target.files[0];if(f)send('',f.name);e.target.value=''};
+$('#pinBtn').onclick=()=>{active.pinned=!active.pinned;persist();$('#pinBtn').textContent=active.pinned?'⌖':'＋';toast(active.pinned?'گفت‌وگو سنجاق شد':'سنجاق برداشته شد')};
+$('#callBtn').onclick=()=>toast('تماس صوتی پس از راه‌اندازی سرور فعال می‌شود');$('#videoBtn').onclick=()=>toast('تماس تصویری به زیرساخت تماس نیاز دارد');
+$('#back').onclick=()=>location.href='./index.html';$('#chatBack').onclick=()=>{show('inbox');renderList()};
+$('#newBtn').onclick=()=>{show('newMessage');$('#newName').focus()};
+$('#createChat').onclick=()=>{const name=$('#newName').value.trim();if(!name){toast('نام مخاطب را وارد کن');return}const id='c'+Date.now();const text=$('#newText').value.trim();const c={id,name,avatar:name[0],tone:'',preview:text||'گفت‌وگوی جدید',time:'اکنون',unread:0,messages:[]};data.chats.unshift(c);if(text)c.messages.push({text,mine:true,time:'اکنون'});persist();$('#newName').value='';$('#newText').value='';renderList();openChat(id)};
+$('#search').oninput=renderList;$('#clearSearch').onclick=()=>{$('#search').value='';renderList()};
+$('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$('#filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderList();if(filter==='requests'){show('requests')}else show('inbox')});
+$('#savedBtn').onclick=()=>{show('saved');$('#savedList').innerHTML=data.saved.length?data.saved.map(s=>'<div class="chat"><span class="avatar gold">☆</span><span class="info"><strong>'+esc(s.name)+'</strong><span class="preview">'+esc(s.text)+'</span></span></div>').join(''):'<div class="empty">هنوز پیامی ذخیره نکرده‌ای.</div>'};
+$('#settingsBtn').onclick=()=>toast('تنظیمات و همگام‌سازی پس از اتصال سرور فعال می‌شوند');
+renderList();
+</script>
+</body></html>
