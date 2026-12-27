@@ -3,8 +3,8 @@
 html, body { margin: 0; width: 100%; min-height: 100%; background: #020b18; }
 body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 .home-screen { display:flex; justify-content:center; align-items:flex-start; width:100%; min-height:100vh; min-height:100svh; margin:0; padding:0; overflow:hidden; background:#020b18; }
-.home-stage { position:relative; flex:0 0 auto; width:100%; max-width:760px; isolation:isolate; }
-.home-art { display:block; width:100%; height:auto; margin:0 auto; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+.home-stage { position:relative; flex:0 0 auto; width:100%; max-width:760px; aspect-ratio:9 / 16; isolation:isolate; overflow:hidden; }
+.home-art { display:block; width:100%; height:100%; object-fit:fill; margin:0 auto; pointer-events:none; user-select:none; -webkit-user-drag:none; }
 .home-hotspot { position:absolute; bottom:0; height:12%; z-index:10; display:block; background:transparent; pointer-events:auto; touch-action:manipulation; cursor:pointer; -webkit-tap-highlight-color:rgba(255,255,255,.18); }
 .hotspot-exchange { top:49.4%; left:0; width:46.5%; height:8.7%; bottom:auto; }
 .hotspot-explore { top:49.4% !important; right:0 !important; left:auto !important; bottom:auto !important; width:53.5% !important; height:8.7% !important; z-index:2147483647 !important; display:block !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; touch-action:manipulation !important; }
