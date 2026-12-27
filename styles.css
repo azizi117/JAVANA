@@ -20,3 +20,6 @@ body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 
 /* دکمه کانال‌ها روی کاشی قرمز صفحه اصلی */
 .hotspot-channels{top:59.4% !important;right:0 !important;left:auto !important;bottom:auto !important;width:50% !important;height:8.4% !important;z-index:2147483647 !important;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;touch-action:manipulation !important}
+
+/* دکمه گروه‌ها روی کاشی آبی صفحه اصلی */
+.hotspot-groups{top:59.4% !important;left:0 !important;right:auto !important;bottom:auto !important;width:50% !important;height:8.4% !important;z-index:2147483647 !important;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;touch-action:manipulation !important}
