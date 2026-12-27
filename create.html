@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06152b">
+<title>مرکز خلاقیت جوانا | JAVANA</title>
+<link rel="stylesheet" href="styles.css?v=42">
+<style>
+:root{color-scheme:dark;--gold:#f4cf78;--blue:#43c9ff;--muted:#9aadc5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#123b66 0,#07182d 42%,#020914 100%);color:#f5f8ff;font-family:Tahoma,Arial,sans-serif}
+.hub{width:min(100%,760px);min-height:100svh;margin:auto;padding:18px 15px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.back{color:#071629;background:linear-gradient(135deg,#ffe9a8,#c99437);padding:11px 17px;border-radius:22px;text-decoration:none;font-weight:bold;box-shadow:0 5px 22px #dcae4b44}
+.brand{text-align:center}.brand small{color:var(--gold);letter-spacing:3px;font-size:10px}.brand h1{font-size:23px;margin:5px 0}.intro{border:1px solid #6ccfff44;border-radius:23px;padding:20px;background:linear-gradient(135deg,#123b60bb,#101c38dd);box-shadow:0 12px 35px #0006;text-align:center}.orb{width:66px;height:66px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;font-size:35px;color:#06182b;background:linear-gradient(145deg,#fff1ad,#e5a72e 55%,#6acfff);box-shadow:0 0 30px #43c9ff66}.intro h2{margin:5px 0 8px;font-size:20px}.intro p{margin:0;color:#c1d2e7;font-size:12px;line-height:2}
+.section{margin:23px 0 11px;color:var(--gold);font-size:14px;font-weight:bold}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{min-height:112px;text-align:right;border:1px solid #ffffff20;border-radius:18px;padding:14px;background:linear-gradient(145deg,#132c49dd,#091629ee);color:#fff;cursor:pointer;box-shadow:0 8px 20px #0003;transition:.18s}.tile:active{transform:scale(.97);border-color:var(--blue)}.tile .ico{font-size:25px;display:block;margin-bottom:8px}.tile b{display:block;font-size:13px}.tile small{display:block;color:#a8bad0;font-size:10px;line-height:1.8;margin-top:5px}
+.panel{display:none;margin-top:16px;border:1px solid #e8c36c55;border-radius:20px;padding:16px;background:#0b1c31}.panel.show{display:block}.panel h3{margin:0 0 13px;color:var(--gold)}label{display:block;color:#bdcce0;font-size:12px;margin:10px 0 6px}input,textarea,select{width:100%;border:1px solid #ffffff25;border-radius:12px;background:#061426;color:white;padding:12px;font:inherit;font-size:13px}textarea{min-height:90px;resize:vertical}.primary,.secondary{border:0;border-radius:13px;padding:12px 16px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(120deg,#ffe6a0,#d69b36);color:#172033}.secondary{background:#173957;color:#d9f3ff;border:1px solid #55caff55}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.preview{max-width:100%;max-height:230px;display:none;margin:12px auto;border-radius:14px}.balance{font-size:28px;color:var(--gold);font-weight:bold;margin:10px 0}.note{font-size:11px;line-height:1.9;color:#9eb2ca}.draft{padding:10px;border-radius:12px;background:#122944;margin:8px 0;font-size:12px}.foot{text-align:center;color:#7389a5;font-size:10px;margin:24px 0 8px}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="hub">
+<header class="top"><a class="back" href="./index.html">← بازگشت</a><div class="brand"><small>JAVANA</small><h1>مرکز خلاقیت</h1></div><span style="width:76px"></span></header>
+<section class="intro"><div class="orb">✦</div><h2>دنیای خلاقیت تو شروع می‌شود</h2><p>پست بساز، استوری منتشر کن، ایده‌هایت را به نمایش بگذار و مسیر درآمدت را مدیریت کن.</p></section>
+<div class="section">انتشار و ساخت محتوا</div>
+<section class="tiles">
+<button class="tile" data-open="post"><span class="ico">✍️</span><b>انتشار پست</b><small>متن، عکس و ویدئو</small></button>
+<button class="tile" data-open="story"><span class="ico">◉</span><b>گذاشتن استوری</b><small>لحظه‌هایت را به اشتراک بگذار</small></button>
+<button class="tile" data-open="world"><span class="ico">🌌</span><b>دنیای جدید جوانا</b><small>فضای تازه برای تجربه و کشف</small></button>
+<button class="tile" data-open="design"><span class="ico">🎨</span><b>استودیوی طراحی</b><small>پوستر و کارت‌های خلاقانه</small></button>
+<button class="tile" data-open="video"><span class="ico">🎬</span><b>ساخت ویدئو</b><small>ایده‌پردازی و آماده‌سازی کلیپ</small></button>
+<button class="tile" data-open="ai"><span class="ico">✧</span><b>هوش مصنوعی</b><small>کمک برای ایده و کپشن</small></button>
+</section>
+<div class="section">درآمد و مدیریت محتوا</div>
+<section class="tiles">
+<button class="tile" data-open="earn"><span class="ico">₿</span><b>کسب درآمد</b><small>مسیرهای درآمدزایی سازندگان</small></button>
+<button class="tile" data-open="wallet"><span class="ico">👛</span><b>کیف پول جوانا</b><small>نمایش موجودی و سوابق آزمایشی</small></button>
+<button class="tile" data-open="drafts"><span class="ico">🗂️</span><b>پیش‌نویس‌ها</b><small>ادامه محتوای ذخیره‌شده</small></button>
+<button class="tile" data-open="archive"><span class="ico">🕘</span><b>آرشیو من</b><small>مدیریت محتوای منتشرشده</small></button>
+<button class="tile" data-open="schedule"><span class="ico">📅</span><b>زمان‌بندی انتشار</b><small>برنامه‌ریزی برای انتشار</small></button>
+<button class="tile" data-open="showcase"><span class="ico">🏆</span><b>ویترین آثار من</b><small>نمایش بهترین ساخته‌ها</small></button>
+</section>
+<section class="panel" id="post"><h3>ساخت پست</h3><label>متن پست</label><textarea id="postText" placeholder="چه چیزی می‌خواهی با دیگران به اشتراک بگذاری؟"></textarea><label>افزودن عکس یا ویدئو</label><input id="postFile" type="file" accept="image/*,video/*"><img class="preview" id="postPreview"><div class="actions"><button class="primary" id="publishPost">ذخیره پست</button><button class="secondary" data-close>بستن</button></div><p class="note">در این نسخه، محتوا روی همین دستگاه ذخیره می‌شود و هنوز در حساب دیگران منتشر نمی‌شود.</p></section>
+<section class="panel" id="story"><h3>ساخت استوری</h3><label>متن استوری</label><textarea id="storyText" placeholder="یک لحظه قشنگ را ثبت کن..."></textarea><label>انتخاب عکس یا ویدئو</label><input id="storyFile" type="file" accept="image/*,video/*"><img class="preview" id="storyPreview"><div class="actions"><button class="primary" id="publishStory">ذخیره استوری</button><button class="secondary" data-close>بستن</button></div><p class="note">استوری فعلاً به‌صورت محلی ذخیره می‌شود؛ انتشار عمومی نیازمند سرور است.</p></section>
+<section class="panel" id="world"><h3>🌌 دنیای جدید جوانا</h3><p class="note">یک فضای تازه برای ساخت تجربه‌های اجتماعی، اتاق‌های موضوعی، نمایشگاه آثار، رویدادها و ماجراجویی‌های تعاملی.</p><div class="tiles"><div class="tile"><span class="ico">🪐</span><b>اتاق‌های موضوعی</b><small>دورهمی و گفت‌وگو</small></div><div class="tile"><span class="ico">🖼️</span><b>گالری خلاقیت</b><small>نمایش آثار کاربران</small></div><div class="tile"><span class="ico">🎟️</span><b>رویدادها</b><small>چالش و گردهمایی</small></div><div class="tile"><span class="ico">🧩</span><b>ماجراجویی</b><small>تجربه‌های تعاملی</small></div></div></section>
+<section class="panel" id="wallet"><h3>کیف پول جوانا</h3><div class="balance">۰ <small style="font-size:13px">تومان</small></div><p class="note">موجودی آزمایشی — هنوز به درگاه پرداخت یا حساب بانکی متصل نیست.</p><div class="actions"><button class="secondary" data-demo>واریز آزمایشی</button><button class="secondary" data-demo>برداشت آزمایشی</button><button class="secondary" data-demo>تاریخچه تراکنش‌ها</button></div></section>
+<section class="panel" id="earn"><h3>کسب درآمد از جوانا</h3><p class="note">مسیرهای پیشنهادی: همکاری تبلیغاتی با برندها، حمایت مخاطبان، تولید محتوای سفارشی و پاداش کمپین‌ها. فعال‌سازی پرداخت واقعی پس از راه‌اندازی زیرساخت مالی و احراز شرایط انجام می‌شود.</p><div class="actions"><button class="secondary" data-demo>شرایط درآمدزایی</button><button class="secondary" data-demo>گزارش درآمد</button></div></section>
+<section class="panel" id="drafts"><h3>پیش‌نویس‌های من</h3><div id="draftList" class="note">هنوز پیش‌نویسی ذخیره نشده است.</div></section>
+<section class="panel" id="archive"><h3>آرشیو محتوای من</h3><div id="archiveList" class="note">هنوز محتوایی ذخیره نشده است.</div></section>
+<section class="panel" id="schedule"><h3>زمان‌بندی انتشار</h3><label>تاریخ و ساعت</label><input id="scheduleDate" type="datetime-local"><label>یادداشت برنامه</label><input id="scheduleText" placeholder="مثلاً انتشار معرفی محصول"><div class="actions"><button class="primary" id="saveSchedule">ذخیره برنامه</button></div><div id="scheduleList" class="note"></div><p class="note">این برنامه فقط یادآوری محلی است و انتشار خودکار هنوز فعال نیست.</p></section>
+<section class="panel" id="design"><h3>استودیوی طراحی</h3><p class="note">قالب‌های پوستر، کارت تبریک و طرح‌های مناسب شبکه اجتماعی در این بخش آماده می‌شوند.</p></section>
+<section class="panel" id="video"><h3>ساخت ویدئو</h3><p class="note">ایده و سناریوی کلیپت را آماده کن. ابزار تدوین و خروجی ویدئو در نسخه بعدی اضافه می‌شود.</p></section>
+<section class="panel" id="ai"><h3>هوش مصنوعی جوانا</h3><label>موضوع یا ایده</label><textarea placeholder="موضوع محتوایت را بنویس..."></textarea><p class="note">دستیار هوشمند پس از اتصال سرویس مربوط فعال می‌شود.</p></section>
+<section class="panel" id="showcase"><h3>ویترین آثار من</h3><p class="note">آثار ذخیره‌شده‌ات را برای نمایش در ویترین انتخاب کن. این بخش فعلاً نمایشی است.</p></section>
+<footer class="foot">JAVANA · CREATE • SHARE • INSPIRE</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='javana_creator_content_v1';
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
+const save=x=>localStorage.setItem(KEY,JSON.stringify(x));
+function openPanel(id){$$('.panel').forEach(p=>p.classList.toggle('show',p.id===id));if(id==='drafts'||id==='archive')renderLists();if(id==='schedule')renderSchedules();const p=$('#'+id);if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'});}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.open)));
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>$$('.panel').forEach(p=>p.classList.remove('show'))));
+function preview(input,img){input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;const u=URL.createObjectURL(f);img.src=u;img.style.display='block';});}
+preview($('#postFile'),$('#postPreview'));preview($('#storyFile'),$('#storyPreview'));
+async function addContent(type){const field=type==='پست'?'post':'story',txt=$('#'+field+'Text').value.trim(),file=$('#'+field+'File').files[0];if(!txt&&!file){alert('متن یا یک فایل انتخاب کن.');return;}let media='';if(file){media=await new Promise(resolve=>{const rd=new FileReader();rd.onload=()=>resolve(rd.result);rd.readAsDataURL(file);});}const all=read();all.unshift({id:Date.now(),type,text:txt,media,name:file?.name||'',date:new Date().toLocaleString('fa-IR')});save(all);$('#'+field+'Text').value='';$('#'+field+'File').value='';$('#'+field+'Preview').style.display='none';alert(type+' در آرشیو همین دستگاه ذخیره شد.');}
+$('#publishPost').addEventListener('click',()=>addContent('پست'));$('#publishStory').addEventListener('click',()=>addContent('استوری'));
+function renderLists(){const all=read();$('#draftList').innerHTML=all.length?all.map(x=>'<div class="draft"><b>'+x.type+'</b> · '+(x.text||x.name||'بدون متن')+'<br><small>'+x.date+'</small></div>').join(''):'هنوز محتوایی ذخیره نشده است.';$('#archiveList').innerHTML=$('#draftList').innerHTML;}
+$$('[data-demo]').forEach(b=>b.addEventListener('click',()=>alert('این قابلیت نمایشی است و برای فعال شدن واقعی به زیرساخت امن نیاز دارد.')));
+function renderSchedules(){const a=JSON.parse(localStorage.getItem('javana_creator_schedules_v1')||'[]');$('#scheduleList').innerHTML=a.map(x=>'<div class="draft">'+x.date+' — '+x.text+'</div>').join('')||'برنامه‌ای ثبت نشده است.';}
+$('#saveSchedule').addEventListener('click',()=>{const date=$('#scheduleDate').value,text=$('#scheduleText').value.trim();if(!date||!text){alert('تاریخ و توضیح را وارد کن.');return;}const a=JSON.parse(localStorage.getItem('javana_creator_schedules_v1')||'[]');a.unshift({date,text});localStorage.setItem('javana_creator_schedules_v1',JSON.stringify(a));$('#scheduleText').value='';renderSchedules();});
+</script>
+</body></html>
