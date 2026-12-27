@@ -51,7 +51,21 @@ function fxRate(a,b){if(a===b)return 1;const x=rates[a],y=rates[b];return x&&y?y
 function renderFx(){const q=$('fxSearch').value.trim().toLowerCase();$('fxRates').innerHTML=fxPairs.filter(([a,b,n])=>(a+b+n).toLowerCase().includes(q)).map(([a,b,n])=>{const sym=a+b,t=fxLive[sym],v=t?.mid,trend=t?.direction||'',status=t?.unavailable?'نماد پشتیبانی نمی‌شود':t?.marketState==='closed'?'بازار بسته · آخرین نرخ':t?.stale?'داده قدیمی':Number.isFinite(v)?n:'در انتظار قیمت';return '<button class="rate '+(trend==='up'?'price-up':trend==='down'?'price-down':'')+'" type="button" data-fx="'+sym+'" style="color:inherit;cursor:pointer;width:100%"><span><b>'+a+'/'+b+'</b><small>'+status+'</small></span><strong>'+(Number.isFinite(v)?fmt(v,6):'—')+'</strong></button>'}).join('')||'<div class="empty">جفت‌ارزی پیدا نشد.</div>';const ticks=Object.values(fxLive).map(x=>Date.parse(x.timestamp||'')).filter(Number.isFinite);const latest=ticks.length?new Date(Math.max(...ticks)).toLocaleTimeString('fa-IR'):'—';if(!fxStreamActive)$('fxUpdated').textContent=Object.keys(fxLive).length?'آخرین تیک دریافتی: '+latest+' · در حال اتصال به جریان زنده…':'در انتظار دریافت قیمت زنده فارکس…';}
 function setupConverter(){const currencies=['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD','SEK','NOK','CNY','CNH','TRY','MXN','IRR'];['fxFrom','fxTo'].forEach((id,i)=>$(id).innerHTML=currencies.map(c=>'<option value="'+c+'" '+(c===(i?'EUR':'USD')?'selected':'')+'>'+c+'</option>').join(''))}
 function convertFx(){const a=Number($('fxAmount').value),v=fxRate($('fxFrom').value,$('fxTo').value);$('fxResult').value=v&&Number.isFinite(a)?fmt(a*v,6)+' '+$('fxTo').value:'نرخ در دسترس نیست'}
-function render(){const q=$('search').value.trim().toLowerCase();$('rates').innerHTML=Object.keys(names).filter(k=>!q||k.toLowerCase().includes(q)||names[k].includes(q)).map(k=>'<div class="rate '+(priceDirection[k]==='up'?'price-up':priceDirection[k]==='down'?'price-down':'')+'"><span><b>'+k+'</b><small>'+names[k]+'</small></span><strong>'+(prices[k]?'renderFx();convertFx();$('btcTop').textContent=prices.BTC?'$'+fmt(prices.BTC):'—';$('ethTop').textContent=prices.ETH?'$'+fmt(prices.ETH):'—';$('irrTop').textContent=rates.IRR?fmt(rates.IRR,0)+' IRR':'—';const value=Object.entries(account.positions).reduce((s,[k,v])=>s+v.qty*(prices[k]||v.avg),0);$('cash').textContent='$'+fmt(account.cash);$('equity').textContent='$'+fmt(account.cash+value);$('pnl').textContent='$'+fmt(account.cash+value-1000);$('quote').textContent='قیمت '+$('asset').value+': '+(prices[$('asset').value]?'$'+fmt(prices[$('asset').value],5):'در انتظار قیمت');$('positions').innerHTML=Object.entries(account.positions).filter(([,v])=>v.qty>0).map(([k,v])=>'<div>'+k+' · '+fmt(v.qty,6)+' واحد · میانگین خرید $'+fmt(v.avg,4)+'</div>').join('')||'هنوز معامله‌ای انجام نداده‌ای.'}let fxConnection=null,fxSymbols=[],fxStreamActive=false,fxFallbackTimer=null;
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ $('rates').innerHTML=Object.keys(names).filter(k=>!q||k.toLowerCase().includes(q)||names[k].includes(q)).map(k=>'<div class="rate '+(priceDirection[k]==='up'?'price-up':priceDirection[k]==='down'?'price-down':'')+'"><span><b>'+k+'</b><small>'+names[k]+'</small></span><strong>'+(prices[k]?'$'+fmt(prices[k],4):'—')+'</strong></div>').join('')||'<div class="empty">موردی پیدا نشد.</div>';
+ renderFx();convertFx();
+ $('btcTop').textContent=prices.BTC?'$'+fmt(prices.BTC):'—';
+ $('ethTop').textContent=prices.ETH?'$'+fmt(prices.ETH):'—';
+ $('irrTop').textContent=rates.IRR?fmt(rates.IRR,0)+' IRR':'—';
+ const value=Object.entries(account.positions).reduce((sum,[k,v])=>sum+v.qty*(prices[k]||v.avg),0);
+ $('cash').textContent='$'+fmt(account.cash);
+ $('equity').textContent='$'+fmt(account.cash+value);
+ $('pnl').textContent='$'+fmt(account.cash+value-1000);
+ $('quote').textContent='قیمت '+$('asset').value+': '+(prices[$('asset').value]?'$'+fmt(prices[$('asset').value],5):'در انتظار قیمت');
+ $('positions').innerHTML=Object.entries(account.positions).filter(([,v])=>v.qty>0).map(([k,v])=>'<div>'+k+' · '+fmt(v.qty,6)+' واحد · میانگین خرید $'+fmt(v.avg,4)+'</div>').join('')||'هنوز معامله‌ای انجام نداده‌ای.';
+}
+let fxConnection=null,fxSymbols=[],fxStreamActive=false,fxFallbackTimer=null;
 async function loadLiveForex(){
  const requested=fxPairs.map(([a,b])=>a+b);
  let known=requested.slice(),active=[];
