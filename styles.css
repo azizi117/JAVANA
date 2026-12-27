@@ -1,5 +1,6 @@
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#020b18}
-body{min-height:100%;min-height:100svh;overflow:hidden}
-.home-screen{width:100%;height:100%;height:100svh;min-height:100svh;display:flex;justify-content:center;align-items:center;background:#020b18;overflow:hidden}
-.home-art{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;transform:none}
+html,body{margin:0;width:100%;min-height:100%;background:#020b18}
+body{min-height:100svh;overflow-x:hidden}
+.home-screen{width:100%;min-height:100svh;display:flex;justify-content:center;align-items:flex-start;background:#020b18}
+.home-art{display:block;width:100%;height:auto;max-width:760px;object-fit:contain;object-position:top center}
+@media(min-aspect-ratio: 9/20){.home-screen{min-height:100svh}.home-art{width:auto;height:100svh;max-width:100%;object-fit:contain}}
