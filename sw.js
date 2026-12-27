@@ -1,6 +1,6 @@
-const CACHE='javana-explorer-hub-cache-v67';
+const CACHE='javana-explorer-hub-cache-v68';
 const ASSETS=[
- './','./index.html','./explorer.html','./exchange.html','./profile.html','./explore.html','./more.html',
+ './','./index.html','./explorer.html','./exchange.html','./profile.html','./explore.html','./more.html','./direct.html',
  './styles.css?v=37','./manifest.json',
  './assets/file_000000009080920ca59988c0a38d9027.png','./assets/icon.svg'
 ];
