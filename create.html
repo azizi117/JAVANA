@@ -17,6 +17,11 @@
 .panel{display:none;margin-top:16px;border:1px solid #e8c36c55;border-radius:20px;padding:16px;background:#0b1c31}.panel.show{display:block}.panel h3{margin:0 0 13px;color:var(--gold)}label{display:block;color:#bdcce0;font-size:12px;margin:10px 0 6px}input,textarea,select{width:100%;border:1px solid #ffffff25;border-radius:12px;background:#061426;color:white;padding:12px;font:inherit;font-size:13px}textarea{min-height:90px;resize:vertical}.primary,.secondary{border:0;border-radius:13px;padding:12px 16px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(120deg,#ffe6a0,#d69b36);color:#172033}.secondary{background:#173957;color:#d9f3ff;border:1px solid #55caff55}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.preview{max-width:100%;max-height:230px;display:none;margin:12px auto;border-radius:14px}.balance{font-size:28px;color:var(--gold);font-weight:bold;margin:10px 0}.note{font-size:11px;line-height:1.9;color:#9eb2ca}.draft{padding:10px;border-radius:12px;background:#122944;margin:8px 0;font-size:12px}.foot{text-align:center;color:#7389a5;font-size:10px;margin:24px 0 8px}
 @media(min-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+<style id="javana-language-style">
+#javana-language{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2147483647;background:#102944;color:#fff;border:1px solid #d5b45f;border-radius:12px;padding:7px 10px;font:12px Tahoma,Arial,sans-serif;box-shadow:0 4px 16px #0006;max-width:calc(100vw - 20px)}
+#javana-language select{max-width:132px;background:#0b1c30;color:#fff;border:1px solid #58708a;border-radius:8px;padding:6px;font:12px Tahoma,Arial,sans-serif}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget .goog-te-combo{margin:0!important}
+</style>
 </head>
 <body>
 <main class="hub">
@@ -70,5 +75,23 @@ function renderLists(){const all=read();$('#draftList').innerHTML=all.length?all
 $$('[data-demo]').forEach(b=>b.addEventListener('click',()=>alert('این قابلیت نمایشی است و برای فعال شدن واقعی به زیرساخت امن نیاز دارد.')));
 function renderSchedules(){const a=JSON.parse(localStorage.getItem('javana_creator_schedules_v1')||'[]');$('#scheduleList').innerHTML=a.map(x=>'<div class="draft">'+x.date+' — '+x.text+'</div>').join('')||'برنامه‌ای ثبت نشده است.';}
 $('#saveSchedule').addEventListener('click',()=>{const date=$('#scheduleDate').value,text=$('#scheduleText').value.trim();if(!date||!text){alert('تاریخ و توضیح را وارد کن.');return;}const a=JSON.parse(localStorage.getItem('javana_creator_schedules_v1')||'[]');a.unshift({date,text});localStorage.setItem('javana_creator_schedules_v1',JSON.stringify(a));$('#scheduleText').value='';renderSchedules();});
+</script>
+<div id="javana-language" aria-label="انتخاب زبان">🌐 <select id="javana-language-select" aria-label="Language"><option value="">زبان / Language</option><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ru">Русский</option><option value="ur">اردو</option></select><span id="google_translate_element" style="display:none"></span></div>
+<script>
+(function(){
+ var select=document.getElementById('javana-language-select');
+ window.googleTranslateElementInit=function(){
+  if(window.google&&google.translate&&google.translate.TranslateElement){
+   new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en,ar,zh-CN,ru,ur',autoDisplay:false},'google_translate_element');
+   select.addEventListener('change',function(){
+    var combo=document.querySelector('.goog-te-combo');
+    if(!combo)return;
+    combo.value=select.value;
+    combo.dispatchEvent(new Event('change'));
+   });
+  }
+ };
+ var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;document.head.appendChild(s);
+})();
 </script>
 </body></html>
