@@ -63,6 +63,15 @@ button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:680px;m
   <button class="feature-tile" data-feature="live"><span class="ico">🔴</span><b>پخش زنده</b><small>تماشای زنده</small></button>
   <button class="feature-tile" data-feature="creators"><span class="ico">✦</span><b>سازندگان برتر</b><small>چهره‌های محبوب</small></button>
  </div>
+ <div class="section-title"><b>تجربه‌های تازه</b><span>امکانات اجتماعی جدید ✨</span></div>
+ <div class="feature-grid" aria-label="امکانات تازه اکتشافات">
+  <button class="feature-tile" data-feature="poll"><span class="ico">📊</span><b>نظرسنجی روز</b><small>نظر بده و نتیجه ببین</small></button>
+  <button class="feature-tile" data-feature="question"><span class="ico">❓</span><b>سؤال روز</b><small>پاسخت را با همه شریک شو</small></button>
+  <button class="feature-tile" data-feature="rooms"><span class="ico">🎙️</span><b>اتاق‌های گفتگو</b><small>گپ درباره موضوعات داغ</small></button>
+  <button class="feature-tile" data-feature="nearby"><span class="ico">📍</span><b>اطراف من</b><small>کشف پست‌های نزدیک</small></button>
+  <button class="feature-tile" data-feature="collections"><span class="ico">📚</span><b>مجموعه‌های منتخب</b><small>محتوای دسته‌بندی‌شده</small></button>
+  <button class="feature-tile" data-feature="photochallenge"><span class="ico">📸</span><b>چالش عکس</b><small>موضوع امروز را ثبت کن</small></button>
+ </div>
  <div class="section-title"><b>موضوعات داغ</b><span>امروز در جوانا</span></div>
  <div class="trend-strip"><button data-trend="سفر">#سفر</button><button data-trend="تکنولوژی">#تکنولوژی</button><button data-trend="طبیعت">#طبیعت</button><button data-trend="سبک زندگی">#سبک_زندگی</button><button data-trend="ایده">#ایده</button></div>
  <section id="feed">
@@ -114,7 +123,7 @@ $('#searchInput').addEventListener('input',filterFeed);
 $$('.feature-tile').forEach(b=>b.addEventListener('click',()=>{
  const feature=b.dataset.feature;
  if(feature==='reels'){const first=$('#feed .card');if(first){first.scrollIntoView({behavior:'smooth',block:'start'});toast('ویدیوهای کوتاه؛ نمونه‌های محتوا در فید نمایش داده می‌شوند')}return}
- const messages={challenge:'بخش چالش‌های جوانا؛ مسابقه‌ها و جوایز به‌زودی با اتصال سرور فعال می‌شوند.',clubs:'جوانا کلاب؛ گروه‌های علاقه‌مندی در نسخه بعدی آماده اتصال هستند.',market:'جوانا مارکت؛ ویترین و خریدوفروش پس از راه‌اندازی سرویس فعال می‌شود.',live:'پخش زنده برای اجرا و تماشای زنده در مرحله آماده‌سازی است.',creators:'بخش سازندگان برتر؛ رتبه‌بندی واقعی پس از اتصال آمار کاربران فعال می‌شود.'};
+ const messages={challenge:'بخش چالش‌های جوانا؛ مسابقه‌ها و جوایز به‌زودی با اتصال سرور فعال می‌شوند.',clubs:'جوانا کلاب؛ گروه‌های علاقه‌مندی در نسخه بعدی آماده اتصال هستند.',market:'جوانا مارکت؛ ویترین و خریدوفروش پس از راه‌اندازی سرویس فعال می‌شود.',live:'پخش زنده برای اجرا و تماشای زنده در مرحله آماده‌سازی است.',creators:'بخش سازندگان برتر؛ رتبه‌بندی واقعی پس از اتصال آمار کاربران فعال می‌شود.',poll:'نظرسنجی روز: برای شرکت، گزینه محبوبت را انتخاب کن؛ ثبت رأی آنلاین پس از اتصال سرور فعال می‌شود.',question:'سؤال روز: اگر می‌توانستی یک مهارت تازه یاد بگیری، چه چیزی انتخاب می‌کردی؟',rooms:'اتاق‌های گفتگوی موضوعی برای گپ زنده در حال آماده‌سازی هستند.',nearby:'برای نمایش محتوای اطراف، دسترسی مکان و سرویس کاربران نزدیک لازم است.',collections:'مجموعه‌های منتخب: سفر، هنر، فناوری، غذا و سبک زندگی؛ دسته‌ها به‌زودی تکمیل می‌شوند.',photochallenge:'چالش عکس امروز: از یک لحظه رنگی در روزت عکس بگیر و با هشتگ #رنگ_روز منتشر کن.'};
  toast(messages[feature]||'این قابلیت در حال آماده‌سازی است');
 }));
 $$('.trend-strip button').forEach(b=>b.addEventListener('click',()=>{
