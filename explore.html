@@ -153,7 +153,7 @@ $('#publishBtn').addEventListener('click',()=>{const title=$('#postTitle').value
 $$('.story').forEach((b,i)=>b.addEventListener('click',()=>{$('#storyName').textContent=b.dataset.story;$('#storyEmoji').textContent=i===0?'＋':'✨';openModal('storyModal')}));
 $('#noticeBtn').addEventListener('click',()=>toast('اعلان‌ها در نسخه نمایشی آماده اتصال هستند'));
 $('#chatBtn').addEventListener('click',()=>toast('پیام‌رسان در مرحله اتصال به سرور است'));
-$('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.nav==='خانه'||b.dataset.nav==='اکتشاف'){$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.nav==='خانه'){window.scrollTo({top:0,behavior:'smooth'});}else{$('#searchInput').value='';$('#filters button[data-filter="all"]').click();$('#discoverSection').scrollIntoView({behavior:'smooth',block:'start'});}}else toast('این بخش در نسخه بعدی فعال می‌شود')}));
+$('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.nav==='خانه'||b.dataset.nav==='اکتشاف'){$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.nav==='خانه'){window.scrollTo({top:0,behavior:'smooth'});}else{$('#searchInput').value='';$('#filters button[data-filter="all"]').click();document.getElementById('discoverSection').scrollIntoView({behavior:'smooth',block:'start'});}}else toast('این بخش در نسخه بعدی فعال می‌شود')}));
 </script>
 </body>
 </html>
