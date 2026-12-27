@@ -29,6 +29,11 @@ header{display:flex;align-items:center;gap:12px;padding:17px 2px 14px;border-bot
 .toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#173d5c;border:1px solid #43bce8;color:white;border-radius:13px;padding:11px 16px;font-size:12px;display:none;z-index:10;white-space:nowrap}
 @media(min-width:650px){.app{padding-left:24px;padding-right:24px}.messages{height:calc(100dvh - 250px)}}
 </style>
+<style id="javana-language-style">
+#javana-language{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;z-index:2147483647;background:#102944;color:#fff;border:1px solid #d5b45f;border-radius:12px;padding:7px 10px;font:12px Tahoma,Arial,sans-serif;box-shadow:0 4px 16px #0006;max-width:calc(100vw - 20px)}
+#javana-language select{max-width:132px;background:#0b1c30;color:#fff;border:1px solid #58708a;border-radius:8px;padding:6px;font:12px Tahoma,Arial,sans-serif}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}.goog-te-gadget{font-size:0!important}.goog-te-gadget .goog-te-combo{margin:0!important}
+</style>
 </head>
 <body>
 <div class="app">
@@ -93,5 +98,23 @@ $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.data
 $('#savedBtn').onclick=()=>{show('saved');$('#savedList').innerHTML=data.saved.length?data.saved.map(s=>'<div class="chat"><span class="avatar gold">☆</span><span class="info"><strong>'+esc(s.name)+'</strong><span class="preview">'+esc(s.text)+'</span></span></div>').join(''):'<div class="empty">هنوز پیامی ذخیره نکرده‌ای.</div>'};
 $('#settingsBtn').onclick=()=>toast('تنظیمات و همگام‌سازی پس از اتصال سرور فعال می‌شوند');
 renderList();
+</script>
+<div id="javana-language" aria-label="انتخاب زبان">🌐 <select id="javana-language-select" aria-label="Language"><option value="">زبان / Language</option><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ru">Русский</option><option value="ur">اردو</option></select><span id="google_translate_element" style="display:none"></span></div>
+<script>
+(function(){
+ var select=document.getElementById('javana-language-select');
+ window.googleTranslateElementInit=function(){
+  if(window.google&&google.translate&&google.translate.TranslateElement){
+   new google.translate.TranslateElement({pageLanguage:'fa',includedLanguages:'fa,en,ar,zh-CN,ru,ur',autoDisplay:false},'google_translate_element');
+   select.addEventListener('change',function(){
+    var combo=document.querySelector('.goog-te-combo');
+    if(!combo)return;
+    combo.value=select.value;
+    combo.dispatchEvent(new Event('change'));
+   });
+  }
+ };
+ var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';s.async=true;document.head.appendChild(s);
+})();
 </script>
 </body></html>
