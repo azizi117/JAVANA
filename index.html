@@ -1,103 +1,58 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101018">
-  <meta name="description" content="جوانا؛ جایی برای ارتباط، خلاقیت و سرگرمی جوان‌ها">
-  <title>جوانا | JAVANA</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b14"><meta name="description" content="جوانا؛ جهان دیجیتال خلاقیت، ارتباط و تجربه‌های تازه">
+<title>جوانا | جهان دیجیتال تو</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="جوانا">
-        <span class="brand-mark">ج</span><span>جوانا</span><small>JAVANA</small>
-      </a>
-      <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span> خانه</button>
-      <button class="nav-link" data-page="explore"><span class="nav-icon">⌕</span> کشف کن</button>
-      <button class="nav-link" data-page="reels"><span class="nav-icon">▷</span> ویدیوها</button>
-      <button class="nav-link" data-page="messages"><span class="nav-icon">◌</span> پیام‌ها <i class="nav-dot"></i></button>
-      <button class="nav-link" data-page="challenges"><span class="nav-icon">✳</span> چالش‌ها</button>
-      <button class="nav-link" data-page="market"><span class="nav-icon">◇</span> بازارچه</button>
-      <button class="nav-link" data-page="profile"><span class="nav-icon">♙</span> پروفایل</button>
-      <div class="sidebar-bottom">
-        <div class="mini-profile"><div class="avatar avatar-self">؟</div><div><b>مهمان جوانا</b><small>به جمع ما خوش آمدی</small></div></div>
-        <button class="outline-btn" id="loginBtn">ورود / ثبت‌نام</button>
-        <p>ساخته‌شده برای نسل تازه ✦</p>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark">ج</span><b>جوانا</b></div>
-        <label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="جست‌وجوی آدم‌ها، موضوع‌ها و هشتگ‌ها..." aria-label="جست‌وجو"><kbd>⌘ K</kbd></label>
-        <div class="top-actions"><button class="icon-btn" aria-label="اعلان‌ها" id="notificationBtn">♧<i></i></button><button class="create-btn" id="createBtn">＋ <span>ساخت پست</span></button></div>
-      </header>
-
-      <div class="content-grid">
-        <section class="feed-column">
-          <div class="welcome-row"><div><span class="eyebrow">فضای خودت، آدم‌های خودت</span><h1 id="pageTitle">سلام، به جوانا خوش اومدی <span>✦</span></h1><p id="pageSubtitle">اینجا ایده‌ها دیده می‌شن و دوستی‌ها شکل می‌گیرن.</p></div><div class="date-chip">نسل تازه، شروع تازه <span>✦</span></div></div>
-
-          <section class="stories-panel">
-            <div class="section-heading"><div><h2>لحظه‌های کوتاه</h2><p>از حال و هوای دوستانت باخبر شو</p></div><button class="text-btn" id="allStories">مشاهده همه ←</button></div>
-            <div class="stories" id="stories">
-              <button class="story add-story" id="addStory"><span class="story-ring"><b>＋</b></span><small>استوری تو</small></button>
-              <button class="story"><span class="story-ring ring-purple"><b>س</b></span><small>سارا</small></button>
-              <button class="story"><span class="story-ring ring-orange"><b>ا</b></span><small>امیر</small></button>
-              <button class="story"><span class="story-ring ring-blue"><b>ن</b></span><small>نیلوفر</small></button>
-              <button class="story"><span class="story-ring ring-pink"><b>م</b></span><small>محمد</small></button>
-              <button class="story"><span class="story-ring ring-green"><b>ر</b></span><small>رها</small></button>
-              <button class="story"><span class="story-ring ring-yellow"><b>آ</b></span><small>آرین</small></button>
-            </div>
-          </section>
-
-          <div class="feed-toolbar"><div class="feed-tabs"><button class="feed-tab active" data-filter="for-you">برای تو</button><button class="feed-tab" data-filter="following">دنبال‌شده‌ها</button><button class="feed-tab" data-filter="popular">محبوب‌ها</button></div><button class="filter-btn" id="filterBtn">☷ <span>فیلتر</span></button></div>
-
-          <div id="feed">
-            <article class="post-card" data-post="1">
-              <div class="post-head"><div class="user-line"><div class="avatar avatar-purple">س</div><div><b>سارا احمدی <span class="verified">✓</span></b><small>@sara_art · ۲ ساعت پیش</small></div></div><button class="more-btn" aria-label="بیشتر">•••</button></div>
-              <p class="post-text">گاهی یه شروع کوچیک، می‌تونه قشنگ‌ترین اتفاق زندگی باشه. امروز تصمیم گرفتم بیشتر خلق کنم و کمتر نگران نتیجه باشم. ✨ <a>#حال_خوب</a></p>
-              <div class="post-art art-sunset"><div class="art-copy"><span>TAKE A BREATH</span><strong>همه‌چی<br>از همین‌جا<br><em>شروع می‌شه.</em></strong><small>یک قدم برای خودت بردار ✦</small></div><div class="sun"></div></div>
-              <div class="post-stats"><span>❤ ۲۴۸ پسند</span><span>۳۲ دیدگاه · ۱۸ بار بازنشر</span></div>
-              <div class="post-actions"><button class="action-btn like-btn" aria-label="پسندیدن">♡ <span>پسند</span></button><button class="action-btn comment-btn">▢ <span>دیدگاه</span></button><button class="action-btn share-btn">↗ <span>بازنشر</span></button><button class="action-btn save-btn">♧</button></div>
-            </article>
-
-            <article class="post-card" data-post="2">
-              <div class="post-head"><div class="user-line"><div class="avatar avatar-orange">ا</div><div><b>امیر رضایی</b><small>@amir.music · ۴ ساعت پیش</small></div></div><button class="more-btn" aria-label="بیشتر">•••</button></div>
-              <p class="post-text">یه تیکه از تمرین امشبم 🎧 نظرتون چیه؟</p>
-              <div class="music-card"><div class="music-cover">♫</div><div class="music-info"><b>شب‌های روشن</b><small>Amir · قطعه تمرینی</small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><button class="play-btn" aria-label="پخش">▶</button></div>
-              <div class="post-stats"><span>❤ ۹۶ پسند</span><span>۱۲ دیدگاه</span></div>
-              <div class="post-actions"><button class="action-btn like-btn">♡ <span>پسند</span></button><button class="action-btn comment-btn">▢ <span>دیدگاه</span></button><button class="action-btn share-btn">↗ <span>بازنشر</span></button><button class="action-btn save-btn">♧</button></div>
-            </article>
-          </div>
-          <div class="load-more"><span></span> تازه‌های بیشتری در راهه</div>
-        </section>
-
-        <aside class="right-column">
-          <section class="side-card profile-promo"><div class="promo-glow"></div><span class="eyebrow">عضوی از ما باش</span><h3>داستان تو<br>از اینجا شروع می‌شه.</h3><p>پروفایلت رو بساز، دوستای تازه پیدا کن و لحظه‌هات رو به اشتراک بذار.</p><button class="primary-btn" id="sideJoin">ساخت حساب رایگان <span>←</span></button><div class="member-row"><div class="member-faces"><i>س</i><i>ا</i><i>ن</i><i>م</i></div><small>جامعه‌ای در حال رشد</small></div></section>
-
-          <section class="side-card challenge-card"><div class="section-heading"><div><span class="eyebrow">هر هفته یک ماجرا</span><h3>چالش این هفته</h3></div><span class="challenge-icon">✳</span></div><div class="challenge-art"><span>۷ روز</span><b>۷ روز<br>خلاقیت</b><small>#هفت_روز_من</small></div><p>هر روز یک ایده تازه بساز و با بقیه به اشتراک بذار.</p><div class="challenge-footer"><span>◉ ۱٬۲۸۰ شرکت‌کننده</span><button id="joinChallenge">شرکت می‌کنم ←</button></div></section>
-
-          <section class="side-card trends-card"><div class="section-heading"><div><span class="eyebrow">گفت‌وگوی داغ</span><h3>موضوع‌های محبوب</h3></div><button class="text-btn" id="refreshTrends">تازه‌سازی</button></div><div class="trend"><small>۱ · هنر و طراحی</small><b>#خلاقیت_روز</b><span>۲٫۴ هزار پست</span></div><div class="trend"><small>۲ · سبک زندگی</small><b>#حال_خوب</b><span>۱٫۸ هزار پست</span></div><div class="trend"><small>۳ · موسیقی</small><b>#موزیک_من</b><span>۹۶۰ پست</span></div><div class="trend"><small>۴ · فناوری</small><b>#ایده_نو</b><span>۷۲۰ پست</span></div></section>
-          <footer class="side-footer">درباره جوانا · قوانین · حریم خصوصی<br>© ۲۰۲۶ JAVANA</footer>
-        </aside>
-      </div>
-    </main>
-  </div>
-
-  <nav class="mobile-nav"><button class="active" data-page="home">⌂<small>خانه</small></button><button data-page="explore">⌕<small>کشف</small></button><button id="mobileCreate" class="mobile-plus">＋</button><button data-page="messages">◌<small>پیام‌ها</small></button><button data-page="profile">♙<small>من</small></button></nav>
-
-  <dialog id="composer" class="modal"><form method="dialog" class="modal-box" id="postForm"><div class="modal-head"><h2>یه چیزی به اشتراک بذار ✨</h2><button class="close-btn" aria-label="بستن">×</button></div><textarea id="postText" placeholder="چی تو ذهنته؟" maxlength="500"></textarea><div class="composer-tools"><span>✦ لحظه‌ات رو با دنیا قسمت کن</span><small id="charCount">۰ / ۵۰۰</small></div><div class="modal-actions"><button type="button" class="outline-btn" id="addPhoto">▧ افزودن عکس</button><button type="submit" class="primary-btn">انتشار پست ↗</button></div></form></dialog>
-
-  <dialog id="authModal" class="modal"><form method="dialog" class="modal-box auth-box"><div class="modal-head"><div class="brand"><span class="brand-mark">ج</span><span>جوانا</span></div><button class="close-btn" aria-label="بستن">×</button></div><h2>به جمع جوانا خوش اومدی!</h2><p>با ایمیل خودت حساب بساز یا وارد حساب جوانا شو.</p><label>نام نمایشی<input id="authDisplayName" type="text" placeholder="نامی که دیگران می‌بینند"></label><label>نام کاربری<input id="authUsername" type="text" placeholder="مثلاً javana_user"></label><label>ایمیل<input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></label><label>رمز عبور<input id="authPassword" type="password" placeholder="حداقل ۸ کاراکتر" autocomplete="current-password"></label><button class="primary-btn full" id="signInBtn" type="button">ورود به حساب</button><button class="outline-btn full" id="signUpBtn" type="button">ساخت حساب رایگان</button><small class="muted" id="authHint">برای فعال‌شدن ثبت‌نام، تنظیمات پایگاه داده JAVANA را انجام بده.</small></form></dialog>
-
-  <div class="toast" id="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="supabase-config.js"></script>\n  <script src="app.js"></script>
-</body>
-</html>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="#"><span class="brand-mark">ج</span><span class="brand-name">جوانا<small>J A V A N A</small></span></a>
+<div class="side-label">فضای شخصی</div>
+<button class="nav-link active" data-page="home"><span>⌂</span> خانه</button>
+<button class="nav-link" data-page="explore"><span>⌕</span> کشف جهان <em>جدید</em></button>
+<button class="nav-link" data-page="reels"><span>▣</span> ویدیو و پخش</button>
+<button class="nav-link" data-page="messages"><span>◌</span> پیام‌ها <i class="nav-count">۳</i></button>
+<button class="nav-link" data-page="groups"><span>♧</span> انجمن‌ها</button>
+<div class="side-label side-label-gap">خلق و پیشرفت</div>
+<button class="nav-link" data-page="creator"><span>✧</span> استودیوی خلاقیت</button>
+<button class="nav-link" data-page="challenges"><span>◈</span> مأموریت‌ها و چالش‌ها</button>
+<button class="nav-link" data-page="market"><span>◇</span> بازارچه دیجیتال</button>
+<button class="nav-link" data-page="profile"><span>◎</span> هویت دیجیتال</button>
+<div class="sidebar-bottom">
+<div class="mini-profile"><div class="avatar avatar-self">ج</div><div><b>مهمان جوانا</b><small>حساب رایگان</small></div></div>
+<button class="login-btn" id="loginBtn">ورود / ساخت حساب <span>←</span></button>
+<div class="sidebar-foot">یک جهان تازه، با امضای تو ✦<br>© ۲۰۲۶ JAVANA</div>
+</div></aside>
+<main class="main-content">
+<header class="topbar"><div class="mobile-brand"><span class="brand-mark">ج</span><b>جوانا</b></div>
+<label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="جست‌وجو در جهان جوانا..." aria-label="جست‌وجو"><kbd>⌘ K</kbd></label>
+<div class="top-actions"><button class="icon-btn" id="notificationBtn" aria-label="اعلان‌ها">♧<i></i></button><button class="create-btn" id="createBtn"><span>＋</span> ساخت محتوا</button><button class="top-avatar" id="topProfile">ج</button></div></header>
+<div class="page-wrap">
+<section class="hero"><div class="hero-copy"><div class="live-pill"><i></i> جهان دیجیتال نسل تازه</div><h1>اینجا فقط آنلاین نیستی؛<br><span>اثر خودت رو می‌سازی.</span></h1><p id="pageSubtitle">جایی برای دیده‌شدن، یادگرفتن، ارتباط و خلق تجربه‌های تازه.</p><div class="hero-actions"><button class="primary-btn" id="heroJoin">ورود به جهان جوانا <span>←</span></button><button class="quiet-btn" data-page="explore">کشف قابلیت‌ها</button></div><div class="hero-meta"><span><b>✦</b> خلاقیت بی‌مرز</span><span><b>◈</b> جامعه پویا</span><span><b>⌁</b> تجربه دیجیتال</span></div></div><div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core"><span>ج</span><small>YOUR<br>UNIVERSE</small></div><div class="float-card float-top"><span class="float-icon violet">✧</span><div><b>ایده‌هات رو منتشر کن</b><small>استودیوی خلاقیت</small></div></div><div class="float-card float-bottom"><span class="float-icon mint">◈</span><div><b>سطح بعدی در انتظارته</b><small>چالش‌های هفتگی</small></div></div><div class="spark spark-a">✦</div><div class="spark spark-b">✧</div></div></section>
+<section class="stats-strip"><div><b>۰۱</b><span>هویت دیجیتال تو</span></div><div><b>∞</b><span>ایده برای خلق‌کردن</span></div><div><b>۲۴/۷</b><span>جهان همیشه همراه</span></div><div class="strip-tag">نسخه تازه جوانا <i></i></div></section>
+<div class="section-head"><div><span class="eyebrow">YOUR DIGITAL SPACE</span><h2 id="pageTitle">جهان تو، انتخاب تو</h2><p>از هر گوشه جوانا، یک تجربه تازه شروع کن.</p></div><button class="text-link" id="allStories">همه لحظه‌ها ←</button></div>
+<section class="stories-panel"><div class="stories" id="stories">
+<button class="story add-story" id="addStory"><span class="story-ring"><b>＋</b></span><small>لحظه تو</small></button>
+<button class="story"><span class="story-ring ring-purple"><b>س</b></span><small>سارا</small></button><button class="story"><span class="story-ring ring-orange"><b>ا</b></span><small>امیر</small></button><button class="story"><span class="story-ring ring-blue"><b>ن</b></span><small>نیلوفر</small></button><button class="story"><span class="story-ring ring-pink"><b>م</b></span><small>محمد</small></button><button class="story"><span class="story-ring ring-green"><b>ر</b></span><small>رها</small></button><button class="story"><span class="story-ring ring-yellow"><b>آ</b></span><small>آرین</small></button></div></section>
+<div class="dashboard-grid"><section class="feed-column"><div class="feed-toolbar"><div class="feed-tabs"><button class="feed-tab active" data-filter="for-you">پیشنهاد جوانا</button><button class="feed-tab" data-filter="following">دنبال می‌کنم</button><button class="feed-tab" data-filter="popular">پربازدید</button></div><button class="filter-btn" id="filterBtn">☷ فیلتر</button></div>
+<div class="quick-compose"><div class="avatar avatar-self">ج</div><button id="quickCompose">امروز چه چیزی برای گفتن داری؟</button><span>✧</span></div>
+<div id="feed"><article class="post-card"><div class="post-head"><div class="user-line"><div class="avatar avatar-purple">س</div><div><b>سارا احمدی <span class="verified">✓</span></b><small>@sara_art · نمونه نمایشی</small></div></div><button class="more-btn">•••</button></div><p class="post-text">هر ایده بزرگی، با یک قدم کوچیک شروع می‌شه. امروز وقتشه چیزی رو بسازی که دیروز فقط توی ذهنت بود. ✨ <a>#شروع_تازه</a></p><div class="post-art art-sunset"><div class="art-copy"><span>CREATE YOUR MOMENT</span><strong>فکر کن.<br>خلق کن.<br><em>به اشتراک بذار.</em></strong><small>جهان منتظر نگاه توست ✦</small></div><div class="sun"></div></div><div class="post-stats"><span>♡ ۲۴۸ پسند</span><span>۳۲ دیدگاه · نمونه نمایشی</span></div><div class="post-actions"><button class="action-btn like-btn">♡ <span>پسند</span></button><button class="action-btn comment-btn">▢ <span>دیدگاه</span></button><button class="action-btn share-btn">↗ <span>اشتراک</span></button><button class="action-btn save-btn">♧</button></div></article></div>
+<div class="load-more">تازه‌های بیشتر، در مسیر کشف تو ✦</div></section>
+<aside class="right-column"><section class="feature-card creator-card"><div class="feature-top"><span class="feature-icon">✧</span><span class="feature-label">CREATOR LAB</span></div><h3>استودیوی<br>خلاقیت تو</h3><p>ایده‌ات رو به یک محتوای جذاب تبدیل کن و امضای خودت رو داشته باش.</p><button data-page="creator">ورود به استودیو <span>←</span></button><div class="decor-orb"></div></section>
+<section class="feature-card mission-card"><div class="feature-top"><span class="feature-icon">◈</span><span class="feature-label">WEEKLY QUEST</span></div><h3>مأموریت این هفته</h3><div class="mission-art"><span>۷ روز</span><b>۷ روز<br>خلاقیت</b><small>#هفت_روز_من</small></div><p>هر روز یک ایده تازه؛ یک قدم به نسخه بهتر خودت.</p><button id="joinChallenge">مشاهده مأموریت ←</button></section>
+<section class="mini-panel"><div class="section-head compact"><div><span class="eyebrow">TRENDING NOW</span><h3>موج‌های داغ</h3></div><button class="text-link" id="refreshTrends">تازه‌سازی</button></div><div class="trend"><small>هنر و طراحی</small><b>#خلاقیت_روز</b><span>موضوع محبوب</span></div><div class="trend"><small>فناوری</small><b>#آینده_دیجیتال</b><span>موضوع محبوب</span></div><div class="trend"><small>سبک زندگی</small><b>#حال_خوب</b><span>موضوع محبوب</span></div></section>
+<section class="digital-card"><span>YOUR NEXT LEVEL</span><b>پروفایل تو<br>هویت توست.</b><button data-page="profile">ساخت هویت دیجیتال ←</button></section>
+</aside></div>
+</div></main></div>
+<nav class="mobile-nav"><button class="active" data-page="home">⌂<small>خانه</small></button><button data-page="explore">⌕<small>کشف</small></button><button id="mobileCreate" class="mobile-plus">＋</button><button data-page="messages">◌<small>پیام‌ها</small></button><button data-page="profile">◎<small>من</small></button></nav>
+<dialog id="composer" class="modal"><form method="dialog" class="modal-box" id="postForm"><div class="modal-head"><div><span class="eyebrow">CREATE SOMETHING</span><h2>چیزی خلق کن ✨</h2></div><button type="button" class="close-btn" data-close="composer">×</button></div><textarea id="postText" placeholder="ایده، تجربه یا لحظه‌ات رو بنویس..." maxlength="500"></textarea><div class="composer-tools"><span>✦ صدای تو، بخشی از جهان جواناست</span><small id="charCount">۰ / ۵۰۰</small></div><div class="modal-actions"><button type="button" class="outline-btn" id="addPhoto">▧ افزودن رسانه</button><button type="submit" class="primary-btn">انتشار محتوا ↗</button></div></form></dialog>
+<dialog id="authModal" class="modal"><form method="dialog" class="modal-box auth-box"><div class="modal-head"><div class="brand"><span class="brand-mark">ج</span><span class="brand-name">جوانا</span></div><button type="button" class="close-btn" data-close="authModal">×</button></div><span class="eyebrow">WELCOME TO JAVANA</span><h2>به جهان خودت خوش اومدی.</h2><p>با حساب جوانا وارد شو یا هویت دیجیتال تازه‌ای بساز.</p><label>نام نمایشی<input id="authDisplayName" type="text" placeholder="نامی که دیگران می‌بینند"></label><label>نام کاربری<input id="authUsername" type="text" placeholder="مثلاً javana_user"></label><label>ایمیل<input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></label><label>رمز عبور<input id="authPassword" type="password" placeholder="حداقل ۸ کاراکتر" autocomplete="current-password"></label><button class="primary-btn full" id="signInBtn" type="button">ورود به حساب</button><button class="outline-btn full" id="signUpBtn" type="button">ساخت حساب رایگان</button><small class="muted" id="authHint">برای فعال‌شدن حساب واقعی، پایگاه داده مستقل جوانا باید راه‌اندازی شود.</small></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="app.js"></script>
+</body></html>
