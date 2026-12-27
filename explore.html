@@ -52,7 +52,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:680px;m
   <button class="story" data-story="مهسا"><span class="story-ring"><span class="story-avatar">👩🏼</span></span><small>مهسا</small></button>
   <button class="story" data-story="امیر"><span class="story-ring"><span class="story-avatar">👨🏻</span></span><small>امیر</small></button>
  </div>
- <div class="section-title"><b>برای کشف کردن</b><span>ترندهای جوانا ✦</span></div>
+ <div class="section-title" id="discoverSection"><b>برای کشف کردن</b><span>ترندهای جوانا ✦</span></div>
  <div class="filters" id="filters"><button class="active" data-filter="all">همه</button><button data-filter="popular">محبوب</button><button data-filter="travel">سفر</button><button data-filter="tech">تکنولوژی</button><button data-filter="nature">طبیعت</button><button data-filter="food">سبک زندگی</button></div>
 
  <div class="section-title"><b>دنیای جوانا</b><span>ویژه‌های اکسپلور ✦</span></div>
@@ -171,7 +171,7 @@ $('#publishBtn').addEventListener('click',()=>{const title=$('#postTitle').value
 $$('.story').forEach((b,i)=>b.addEventListener('click',()=>{$('#storyName').textContent=b.dataset.story;$('#storyEmoji').textContent=i===0?'＋':'✨';openModal('storyModal')}));
 $('#noticeBtn').addEventListener('click',()=>toast('اعلان‌ها در نسخه نمایشی آماده اتصال هستند'));
 $('#chatBtn').addEventListener('click',()=>toast('پیام‌رسان در مرحله اتصال به سرور است'));
-$$('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.nav==='خانه'||b.dataset.nav==='اکتشاف'){$$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.nav==='خانه')window.scrollTo({top:0,behavior:'smooth'});else $('#searchInput').focus()}else toast('این بخش در نسخه بعدی فعال می‌شود')}));
+$('.nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.nav==='خانه'||b.dataset.nav==='اکتشاف'){$('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.nav==='خانه'){window.scrollTo({top:0,behavior:'smooth'});}else{$('#searchInput').value='';$('#filters button[data-filter="all"]').click();$('#discoverSection').scrollIntoView({behavior:'smooth',block:'start'});}}else toast('این بخش در نسخه بعدی فعال می‌شود')}));
 </script>
 </body>
 </html>
