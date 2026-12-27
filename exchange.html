@@ -45,7 +45,7 @@
 
 
 </main><div class="toast" id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
 <script>
 (()=>{const $=id=>document.getElementById(id);let prices={},priceDirection={},rates={},fxMeta={},fxLive={},cryptoSocket=null,cryptoRetry=null,account=(()=>{try{return JSON.parse(localStorage.getItem('javana_exchange_demo')||'null')||{cash:1000,positions:{},spent:0}}catch(e){return{cash:1000,positions:{},spent:0}}})();const names={BTC:'بیت‌کوین',ETH:'اتریوم',TON:'تون',TRX:'ترون',DOGE:'دوج‌کوین'};const ids={BTC:'bitcoin',ETH:'ethereum',TON:'the-open-network',TRX:'tron',DOGE:'dogecoin'};const fmt=(n,d=2)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(Number(n)||0);function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}const fxPairs=[['EUR','USD','یورو / دلار'],['GBP','USD','پوند / دلار'],['USD','JPY','دلار / ین'],['USD','CHF','دلار / فرانک'],['AUD','USD','دلار استرالیا / دلار'],['USD','CAD','دلار / دلار کانادا'],['NZD','USD','دلار نیوزیلند / دلار'],['EUR','GBP','یورو / پوند'],['EUR','JPY','یورو / ین'],['GBP','JPY','پوند / ین'],['USD','SEK','دلار / کرون سوئد'],['USD','NOK','دلار / کرون نروژ'],['USD','CNY','دلار / یوان'],['USD','CNH','دلار / یوان offshore'],['USD','TRY','دلار / لیر'],['USD','MXN','دلار / پزوی مکزیک']];
 function fxRate(a,b){if(a===b)return 1;const x=rates[a],y=rates[b];return x&&y?y/x:null}
@@ -68,6 +68,7 @@ function render(){
 }
 let fxConnection=null,fxSymbols=[],fxStreamActive=false,fxFallbackTimer=null;
 async function loadLiveForex(){
+ for(let wait=0;wait<30&&!window.signalR;wait++)await new Promise(resolve=>setTimeout(resolve,200));
  const requested=fxPairs.map(([a,b])=>a+b);
  let known=requested.slice(),active=[];
  const normalize=data=>Array.isArray(data)?data:(Array.isArray(data?.items)?data.items:(Array.isArray(data?.symbols)?data.symbols:[]));
