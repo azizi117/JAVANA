@@ -27,3 +27,6 @@ body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 /* Home icon: isolate its tap area from neighboring bottom navigation buttons. */
 .hotspot-home{top:89.5% !important;left:0 !important;right:auto !important;bottom:auto !important;width:14% !important;height:9.5% !important;z-index:2147483647 !important;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;touch-action:manipulation !important;}
 .hotspot-home:active{background:rgba(255,255,255,.08);border-radius:14px;}
+
+/* Central plus button opens the Creative Hub without changing the home artwork. */
+.hotspot-create{top:87.5% !important;left:39% !important;right:auto !important;bottom:auto !important;width:22% !important;height:12% !important;z-index:2147483648 !important;display:block !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;touch-action:manipulation !important;}
