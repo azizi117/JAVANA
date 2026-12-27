@@ -1,7 +1,7 @@
-const CACHE='javana-explorer-hub-cache-v74';
+const CACHE='javana-explorer-hub-cache-v75';
 const ASSETS=[
  './','./index.html','./explorer.html','./exchange.html','./profile.html','./explore.html','./more.html','./direct.html','./channels.html', './groups.html','./create.html',
- './styles.css?v=42','./manifest.json',
+ './styles.css?v=43','./manifest.json',
  './assets/file_000000009080920ca59988c0a38d9027.png','./assets/icon.svg'
 ];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
