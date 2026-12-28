@@ -46,3 +46,25 @@ body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 .hotspot-direct{background:linear-gradient(135deg,#087f79,#07545d)}
 .home-hotspot:active{filter:brightness(1.18);transform:scale(.98)}
 .home-hotspot:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Final override: fully cover the old artwork inside each home button and center its label. */
+.home-hotspot{
+ display:flex !important;align-items:center !important;justify-content:center !important;
+ overflow:hidden !important;box-sizing:border-box !important;
+ color:#fff !important;font-family:Tahoma,Arial,sans-serif !important;
+ font-size:clamp(10px,2.6vw,16px) !important;font-weight:900 !important;
+ line-height:1.15 !important;text-align:center !important;text-decoration:none !important;
+ white-space:normal !important;text-shadow:0 1px 3px #000 !important;
+ border:2px solid rgba(255,255,255,.95) !important;border-radius:14px !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 12px rgba(0,0,0,.4) !important;
+}
+.hotspot-home{background:#087e91 !important;background-image:linear-gradient(135deg,#087e91,#075a82) !important}
+.hotspot-create{background:#a96b08 !important;background-image:linear-gradient(135deg,#c58a16,#8f4b08) !important}
+.hotspot-exchange{background:#087d4b !important;background-image:linear-gradient(135deg,#087d4b,#075b3d) !important}
+.hotspot-profile{background:#7139b7 !important;background-image:linear-gradient(135deg,#7139b7,#47268e) !important}
+.hotspot-discover{background:#c66b12 !important;background-image:linear-gradient(135deg,#c66b12,#92351b) !important}
+.hotspot-explore{background:#176eb8 !important;background-image:linear-gradient(135deg,#176eb8,#17428f) !important}
+.hotspot-more{background:#b72f75 !important;background-image:linear-gradient(135deg,#b72f75,#802052) !important}
+.hotspot-groups{background:#126da9 !important;background-image:linear-gradient(135deg,#126da9,#17447f) !important}
+.hotspot-channels{background:#b82f3b !important;background-image:linear-gradient(135deg,#b82f3b,#7f202d) !important}
+.hotspot-direct{background:#087f79 !important;background-image:linear-gradient(135deg,#087f79,#07545d) !important}
