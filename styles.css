@@ -68,3 +68,12 @@ body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 .hotspot-groups{background:#126da9 !important;background-image:linear-gradient(135deg,#126da9,#17447f) !important}
 .hotspot-channels{background:#b82f3b !important;background-image:linear-gradient(135deg,#b82f3b,#7f202d) !important}
 .hotspot-direct{background:#087f79 !important;background-image:linear-gradient(135deg,#087f79,#07545d) !important}
+
+
+/* Ordered bottom navigation row and a real chat tile covering the old artwork. */
+.hotspot-chat{top:69.4% !important;left:0 !important;right:auto !important;bottom:auto !important;width:50% !important;height:8.4% !important;z-index:2147483647 !important;background:#087d4b !important;background-image:linear-gradient(135deg,#087d4b,#075b3d) !important;display:flex !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;touch-action:manipulation !important}
+.hotspot-home{top:87.5% !important;left:0 !important;right:auto !important;bottom:auto !important;width:20% !important;height:10.5% !important}
+.hotspot-discover{top:87.5% !important;left:20% !important;right:auto !important;bottom:auto !important;width:20% !important;height:10.5% !important}
+.hotspot-create{top:87.5% !important;left:40% !important;right:auto !important;bottom:auto !important;width:20% !important;height:10.5% !important}
+.hotspot-profile{top:87.5% !important;left:60% !important;right:auto !important;bottom:auto !important;width:20% !important;height:10.5% !important}
+.hotspot-more{top:87.5% !important;left:80% !important;right:auto !important;bottom:auto !important;width:20% !important;height:10.5% !important}
